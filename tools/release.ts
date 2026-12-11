@@ -1,7 +1,8 @@
 // `pnpm release` — cut a release locally, then push the tag to publish it.
 //
 //   pnpm release --dry                  report what would be bumped; change nothing
-//   pnpm release                        bump changed scripts, update manifest + changelogs, commit, tag
+//   pnpm release                        bump changed scripts, update manifest, changelogs and the
+//                                       root README's versions, commit, tag
 //   pnpm release --bump name=minor      bump that script by minor/major instead of patch
 //   pnpm release --init                 record current versions/hashes without bumping (first run)
 //   pnpm release --no-git               do everything except commit and tag
@@ -14,7 +15,8 @@ import path from 'node:path';
 import { parseArgs } from 'node:util';
 import { promoteUnreleased } from './changelog.ts';
 import { git } from './git.ts';
-import { MANIFEST_PATH, SCRIPTS_DIR, writeJson, type ManifestEntry } from './packages.ts';
+import { MANIFEST_PATH, ROOT, SCRIPTS_DIR, writeJson, type ManifestEntry } from './packages.ts';
+import { setReadmeVersions } from './readme-versions.ts';
 import { collectStatus, missingChangelogs, type ScriptStatus } from './release-status.ts';
 import { bump, compare, isBumpLevel, type BumpLevel } from './semver.ts';
 
@@ -163,6 +165,12 @@ const scripts: Record<string, ManifestEntry> = {};
 for (const s of collectStatus()) scripts[s.name] = { version: s.packageVersion, sha256: s.hash };
 writeJson(MANIFEST_PATH, { scripts });
 
+// Keep the root README's Version column current; Prettier re-pads the table.
+const readmeFile = path.join(ROOT, 'README.md');
+const versions = Object.fromEntries(Object.entries(scripts).map(([name, s]) => [name, s.version]));
+writeFileSync(readmeFile, setReadmeVersions(readFileSync(readmeFile, 'utf8'), versions));
+run('pnpm', ['exec', 'prettier', '--write', readmeFile]);
+
 const summary = plan.map((p) => `${p.status.name}@${p.version}`).join(', ');
 if (values['no-git']) {
   console.log(`\nPrepared ${summary}. Commit and tag it yourself (--no-git).`);
@@ -171,6 +179,7 @@ if (values['no-git']) {
 const tag = nextTag(today);
 const files = [
   'release-manifest.json',
+  'README.md',
   ...plan.flatMap((p) => [
     `scripts/${p.status.name}/package.json`,
     `scripts/${p.status.name}/CHANGELOG.md`,

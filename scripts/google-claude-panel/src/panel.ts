@@ -5,6 +5,7 @@ import { CLAUDE_URL, HTTP_STATUS, OVERFLOW_TOLERANCE_PX, README_URL } from './co
 import { ClaudeError } from './http';
 import { renderMarkdown } from './markdown';
 import type { Settings } from './settings';
+import { formatUsage } from './usage';
 
 const COLLAPSED_CLASS = 'cl-collapsed';
 
@@ -13,6 +14,8 @@ export interface Panel {
   readonly root: HTMLDivElement;
   readonly body: HTMLDivElement;
   readonly continueLink: HTMLAnchorElement;
+  /** Faint footer text: the model and token usage of the answer shown. */
+  readonly meta: HTMLSpanElement;
 }
 
 /**
@@ -57,6 +60,7 @@ function showMessage(panel: Panel, ...content: Array<Node | string>): void {
  */
 export function createPanel(query: string): Panel {
   const body = el('div', { className: `cl-body ${COLLAPSED_CLASS}` });
+  const meta = el('span', { className: 'cl-meta' });
   const continueLink = externalLink(
     `${CLAUDE_URL}/new?q=${encodeURIComponent(query)}`,
     'Continue in Claude ↗',
@@ -71,9 +75,14 @@ export function createPanel(query: string): Panel {
       el('span', { text: 'Claude' }),
     ),
     body,
-    el('div', { className: 'cl-footer' }, continueLink, versionLink()),
+    el(
+      'div',
+      { className: 'cl-footer' },
+      continueLink,
+      el('span', { className: 'cl-info' }, meta, versionLink()),
+    ),
   );
-  const panel: Panel = { root, body, continueLink };
+  const panel: Panel = { root, body, continueLink, meta };
   showMessage(panel, 'Thinking…');
   return panel;
 }
@@ -115,7 +124,8 @@ export async function mountPanel(panel: Panel): Promise<boolean> {
 }
 
 /**
- * Show Claude's answer, and point the footer link at its chat when there is one.
+ * Show Claude's answer with its model and token usage, and point the footer
+ * link at its chat when there is one.
  * @param panel - The panel.
  * @param answer - The answer to render.
  * @example
@@ -125,6 +135,11 @@ export async function mountPanel(panel: Panel): Promise<boolean> {
  */
 export function showAnswer(panel: Panel, answer: Answer): void {
   panel.body.replaceChildren(renderMarkdown(answer.text));
+  panel.meta.textContent = formatUsage(answer.model, answer.usage);
+  if (answer.usage) {
+    const { inputTokens, outputTokens } = answer.usage;
+    panel.meta.title = `${inputTokens.toLocaleString('en-US')} input + ${outputTokens.toLocaleString('en-US')} output tokens`;
+  }
   if (!answer.chatUrl) return;
   panel.continueLink.href = answer.chatUrl;
   panel.continueLink.textContent = 'Continue this chat ↗';

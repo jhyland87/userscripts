@@ -13,6 +13,7 @@ import {
 } from './config';
 import { ClaudeError, gmRequest } from './http';
 import type { Settings } from './settings';
+import { isTokenUsage, readUsage } from './usage';
 
 /**
  * Call the Anthropic API with the user's key.
@@ -82,7 +83,7 @@ function getMessageText(message: unknown): string {
  * @param query - The search query.
  * @param settings - The current settings; `apiKey` must be set.
  * @param isRetry - Set on the second attempt, after a retired cached model.
- * @returns The answer (never with a chat URL).
+ * @returns The answer with its model and token usage (never with a chat URL).
  * @throws ClaudeError or Error when the request fails or the reply is empty.
  * @example
  * ```typescript
@@ -95,15 +96,22 @@ export async function askClaudeApi(
   isRetry = false,
 ): Promise<Answer> {
   try {
+    const requestedModel = await resolveModel(settings);
     const message = await anthropicApi(settings.apiKey, 'POST', '/messages', {
-      model: await resolveModel(settings),
+      model: requestedModel,
       max_tokens: MAX_TOKENS,
       system: INSTRUCTIONS,
       messages: [{ role: 'user', content: query }],
     });
     const text = getMessageText(message);
     if (!text) throw new Error('Empty response');
-    return { text };
+    const model: unknown = getProp(message, 'model');
+    const usage = readUsage(getProp(message, 'usage'));
+    return {
+      text,
+      model: isString(model) ? model : requestedModel,
+      ...(isTokenUsage(usage) && { usage }),
+    };
   } catch (error) {
     // A cached automatic model returns 404 once it is retired.
     const isRetiredModel =

@@ -8,12 +8,15 @@ TypeScript userscripts for [Tampermonkey](https://www.tampermonkey.net/),
 Click a link with a userscript manager installed. Each link always points at the latest release,
 and installed scripts auto-update from it — but only when that script actually changed.
 
-| Script                                                                                                                     | What it does                                                                                                                  |
-| -------------------------------------------------------------------------------------------------------------------------- | ----------------------------------------------------------------------------------------------------------------------------- |
-| [Amazon Wishlist Search](https://github.com/jhyland87/userscripts/releases/latest/download/amazon-wishlist-search.user.js) | Adds a search box to Amazon's "Add to List" wishlist popover. [More](scripts/amazon-wishlist-search/README.md)                |
-| [News Liberator](https://github.com/jhyland87/userscripts/releases/latest/download/news-liberator.user.js)                 | Removes paywalls and clutter from a set of news sites. [More](scripts/news-liberator/README.md)                               |
-| [Trackpad Video Scrub](https://github.com/jhyland87/userscripts/releases/latest/download/trackpad-video-scrub.user.js)     | Two-finger horizontal swipe over a video scrubs it, like QuickTime. [More](scripts/trackpad-video-scrub/README.md)            |
-| [Generic Utils](https://github.com/jhyland87/userscripts/releases/latest/download/generic-utils.user.js)                   | `findProperty()` and `findCustomWindowProps()` in the DevTools console on every page. [More](scripts/generic-utils/README.md) |
+| Script                                                                                                                        | Version | What it does                                                                                                                  |
+| ----------------------------------------------------------------------------------------------------------------------------- | ------- | ----------------------------------------------------------------------------------------------------------------------------- |
+| [Amazon Wishlist Search](https://github.com/jhyland87/userscripts/releases/latest/download/amazon-wishlist-search.user.js)    | 0.7.1   | Adds a search box to Amazon's "Add to List" wishlist popover. [More](scripts/amazon-wishlist-search/README.md)                |
+| [Generic Utils](https://github.com/jhyland87/userscripts/releases/latest/download/generic-utils.user.js)                      | 1.0.0   | `findProperty()` and `findCustomWindowProps()` in the DevTools console on every page. [More](scripts/generic-utils/README.md) |
+| [Google → Claude answer panel](https://github.com/jhyland87/userscripts/releases/latest/download/google-claude-panel.user.js) | 2.2.2   | Removes Google's AI Overview and shows a Claude answer above the results. [More](scripts/google-claude-panel/README.md)       |
+| [News Liberator](https://github.com/jhyland87/userscripts/releases/latest/download/news-liberator.user.js)                    | 1.0.0   | Removes paywalls and clutter from a set of news sites. [More](scripts/news-liberator/README.md)                               |
+| [Trackpad Video Scrub](https://github.com/jhyland87/userscripts/releases/latest/download/trackpad-video-scrub.user.js)        | 1.0.1   | Two-finger horizontal swipe over a video scrubs it, like QuickTime. [More](scripts/trackpad-video-scrub/README.md)            |
+
+The versions are the latest released ones; `pnpm release` updates this column.
 
 ## How the repo works
 
@@ -28,7 +31,7 @@ and installed scripts auto-update from it — but only when that script actually
   against `release-manifest.json`.
   - It bumps the version of each script whose output changed, and only those.
   - It then moves each changed script's `[Unreleased]` changelog entries under the new version,
-    commits, and tags `release-YYYY.MM.DD`.
+    updates the versions in the table above, commits, and tags `release-YYYY.MM.DD`.
   - Pushing the tag publishes a GitHub Release with **every** script attached. Unchanged scripts
     are byte-identical and keep their version, so they don't auto-update.
 

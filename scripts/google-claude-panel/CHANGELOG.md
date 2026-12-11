@@ -4,6 +4,12 @@ All notable changes to Google → Claude answer panel. Format: [Keep a Changelog
 
 ## [Unreleased]
 
+### Added
+
+- The panel footer shows the model that answered and how many tokens the answer used, in faint
+  text next to the version (hover for the input/output split). With the claude.ai login these
+  appear only when claude.ai's response includes them.
+
 ## [2.2.2] - 2026-12-11
 
 ### Changed

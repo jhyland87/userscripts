@@ -56,7 +56,10 @@ describe('askClaudeApi', () => {
   it('sends the query with the key and returns the text', async () => {
     gmStore.set('autoModel', 'claude-sonnet-9');
     request.mockResolvedValueOnce(reply(' Paris '));
-    expect(await askClaudeApi('capital of France', settings)).toEqual({ text: 'Paris' });
+    expect(await askClaudeApi('capital of France', settings)).toEqual({
+      text: 'Paris',
+      model: 'claude-sonnet-9',
+    });
     const [method, url, options] = request.mock.calls[0]!;
     expect([method, url]).toEqual(['POST', 'https://api.anthropic.com/v1/messages']);
     expect(options?.headers).toMatchObject({ 'x-api-key': 'test-key' });
@@ -72,7 +75,7 @@ describe('askClaudeApi', () => {
       .mockRejectedValueOnce(new ClaudeError(404, ''))
       .mockResolvedValueOnce(MODELS)
       .mockResolvedValueOnce(reply('Paris'));
-    expect(await askClaudeApi('q', settings)).toEqual({ text: 'Paris' });
+    expect(await askClaudeApi('q', settings)).toMatchObject({ text: 'Paris' });
     expect(gmStore.get('autoModel')).toBe('claude-sonnet-9');
   });
 
@@ -80,6 +83,21 @@ describe('askClaudeApi', () => {
     request.mockRejectedValueOnce(new ClaudeError(404, ''));
     await expect(askClaudeApi('q', { ...settings, model: 'gone' })).rejects.toThrow('HTTP 404');
     expect(request).toHaveBeenCalledTimes(1);
+  });
+
+  it('reports the model and token usage the API returned', async () => {
+    request.mockResolvedValueOnce(
+      JSON.stringify({
+        model: 'claude-sonnet-9-20260101',
+        content: [{ type: 'text', text: 'Paris' }],
+        usage: { input_tokens: 40, output_tokens: 120 },
+      }),
+    );
+    expect(await askClaudeApi('q', { ...settings, model: 'claude-sonnet-9' })).toEqual({
+      text: 'Paris',
+      model: 'claude-sonnet-9-20260101',
+      usage: { inputTokens: 40, outputTokens: 120 },
+    });
   });
 
   it('rejects an empty reply', async () => {

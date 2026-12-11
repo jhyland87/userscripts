@@ -58,6 +58,25 @@ describe('showAnswer', () => {
   });
 });
 
+describe('showAnswer model and usage', () => {
+  it.each([
+    [
+      'model and tokens',
+      { model: 'claude-sonnet-9', usage: { inputTokens: 40, outputTokens: 1120 } },
+      'claude-sonnet-9 · 1,160 tokens',
+      '40 input + 1,120 output tokens',
+    ],
+    ['model only', { model: 'claude-sonnet-9' }, 'claude-sonnet-9', ''],
+    ['neither', {}, '', ''],
+  ])('shows %s', (_label, extra, text, title) => {
+    const panel = createPanel('q');
+    showAnswer(panel, { text: 'Paris', ...extra });
+    expect(panel.root.querySelector('.cl-footer .cl-meta')).toBe(panel.meta);
+    expect(panel.meta.textContent).toBe(text);
+    expect(panel.meta.title).toBe(title);
+  });
+});
+
 describe('showError', () => {
   it.each([
     ['a rejected API key', api, new ClaudeError(401, ''), 'API key was rejected'],

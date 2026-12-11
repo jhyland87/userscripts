@@ -1,6 +1,9 @@
 import { describe, expect, it } from 'vitest';
 import { extractSection, normalizeVersion, promoteUnreleased } from '../changelog.ts';
-import { contentHash } from '../packages.ts';
+import { readFileSync } from 'node:fs';
+import path from 'node:path';
+import { contentHash, listScripts, readManifest, ROOT } from '../packages.ts';
+import { readmeVersion, setReadmeVersions } from '../readme-versions.ts';
 import { bump, compare } from '../semver.ts';
 import { parseMetadata } from '../userscript-meta.ts';
 
@@ -93,5 +96,32 @@ describe('parseMetadata', () => {
     );
     expect(meta.get('match')).toEqual(['a', 'b']);
     expect(meta.get('noframes')).toEqual(['']);
+  });
+});
+
+describe('root README script table', () => {
+  const TABLE = [
+    '| Script | Version | What it does |',
+    '| --- | --- | --- |',
+    '| [A](https://example.com/releases/latest/download/alpha.user.js) | 1.0.0 | Does A. |',
+    '| [B](https://example.com/releases/latest/download/alpha-beta.user.js) | 0.2.9 | Does B. |',
+  ].join('\n');
+
+  it('reads and rewrites only the matching row', () => {
+    const out = setReadmeVersions(TABLE, { alpha: '1.0.1', missing: '9.9.9' });
+    expect(readmeVersion(out, 'alpha')).toBe('1.0.1');
+    expect(readmeVersion(out, 'alpha-beta')).toBe('0.2.9');
+    expect(readmeVersion(out, 'missing')).toBeUndefined();
+    expect(out).toContain('| 1.0.1 | Does A. |');
+  });
+
+  const readme = readFileSync(path.join(ROOT, 'README.md'), 'utf8');
+  const released = readManifest().scripts;
+
+  it.each(listScripts())('lists %s with its released version', (name) => {
+    const shown = readmeVersion(readme, name);
+    expect(shown, `${name} has no row in the root README`).toBeDefined();
+    // A script that has never been released shows the version it will ship at.
+    if (released[name]) expect(shown).toBe(released[name].version);
   });
 });

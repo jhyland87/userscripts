@@ -82,6 +82,10 @@ Include, in this order:
 - console helpers
 - a Development section
 
+Also add a row for the script to the table in the root `README.md` (install link, version, one
+line on what it does). `pnpm release` keeps the version current, and a `tools` test fails when a
+script has no row.
+
 ## 8. CHANGELOG.md
 
 Use Keep a Changelog with an empty `## [Unreleased]`. A brand-new script gets its first entry

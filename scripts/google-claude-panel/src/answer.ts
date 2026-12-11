@@ -2,6 +2,7 @@ import { getProp, isRecord, isString } from '@userscripts/lib/guards';
 import { askClaudeApi } from './anthropic-api';
 import { askClaudeSession } from './claude-session';
 import type { Settings } from './settings';
+import { isTokenUsage, type TokenUsage } from './usage';
 
 /** Claude's answer to one search. */
 export interface Answer {
@@ -9,17 +10,27 @@ export interface Answer {
   readonly text: string;
   /** The claude.ai chat holding this answer, when it was kept in history. */
   readonly chatUrl?: string;
+  /** The model that answered, when the response names it. */
+  readonly model?: string;
+  /** Tokens the answer cost, when the response reports them. */
+  readonly usage?: TokenUsage;
 }
 
 /**
  * Type guard for an {@link Answer} read back from `sessionStorage`.
  * @param value - The parsed cache entry.
- * @returns `true` when it has answer text and, if present, a string chat URL.
+ * @returns `true` when it has answer text and its optional parts are well-formed.
  */
 function isAnswer(value: unknown): value is Answer {
   if (!isRecord(value) || !isString(value.text)) return false;
   const chatUrl = getProp(value, 'chatUrl');
-  return chatUrl == null || isString(chatUrl);
+  const model = getProp(value, 'model');
+  const usage = getProp(value, 'usage');
+  return (
+    (chatUrl == null || isString(chatUrl)) &&
+    (model == null || isString(model)) &&
+    (usage == null || isTokenUsage(usage))
+  );
 }
 
 /**

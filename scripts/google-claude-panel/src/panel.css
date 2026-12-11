@@ -27,5 +27,7 @@
 #claude-panel .cl-more { display: inline-block; margin-top: 4px; font-weight: 500; text-decoration: none; cursor: pointer; }
 #claude-panel .cl-more:hover { text-decoration: underline; }
 #claude-panel .cl-footer { display: flex; justify-content: space-between; align-items: baseline; gap: 12px; margin-top: 10px; font-size: 13px; }
+#claude-panel .cl-info { display: flex; align-items: baseline; gap: 8px; min-width: 0; margin-left: auto; }
+#claude-panel .cl-meta { color: var(--cl-muted); font-size: 11px; opacity: 0.6; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
 #claude-panel .cl-version { color: var(--cl-muted); font-size: 11px; opacity: 0.6; text-decoration: none; }
 #claude-panel .cl-version:hover { opacity: 1; text-decoration: underline; }

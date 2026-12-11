@@ -11,6 +11,7 @@ import {
 } from './config';
 import { ClaudeError, gmRequest } from './http';
 import type { Settings } from './settings';
+import { isTokenUsage, readUsage, type TokenUsage } from './usage';
 
 const SSE_DATA_PREFIX = 'data:';
 
@@ -92,23 +93,44 @@ function getEventText(event: unknown): string {
   return isString(text) ? text : '';
 }
 
+/** What claude.ai's event stream said. */
+export interface Completion {
+  readonly text: string;
+  readonly model?: string;
+  readonly usage?: TokenUsage;
+}
+
 /**
- * Collect the answer text from claude.ai's Server-Sent Events response.
+ * Collect the answer from claude.ai's Server-Sent Events response, with the
+ * model and token usage when the stream reports them.
  * @param eventStream - The whole response body.
- * @returns The trimmed answer text.
+ * @returns The trimmed answer text, plus model and usage if present.
  * @throws Error when the stream carries an `error` event.
  * @example
  * ```typescript
- * parseCompletion('data: {"type":"completion","completion":"Hi"}\n\n'); // 'Hi'
+ * parseStream('data: {"type":"completion","completion":"Hi","model":"claude-x"}\n\n');
+ * // { text: 'Hi', model: 'claude-x' }
  * ```
  */
-export function parseCompletion(eventStream: string): string {
-  return eventStream
-    .split('\n')
-    .filter((line) => line.startsWith(SSE_DATA_PREFIX))
-    .map((line) => getEventText(parseEvent(line)))
-    .join('')
-    .trim();
+export function parseStream(eventStream: string): Completion {
+  let text = '';
+  let model: string | undefined;
+  let usage: Partial<TokenUsage> = {};
+  for (const line of eventStream.split('\n')) {
+    if (!line.startsWith(SSE_DATA_PREFIX)) continue;
+    const event = parseEvent(line);
+    text += getEventText(event);
+    // `message_start` nests both under `message`; other events carry them directly.
+    const eventModel = getProp(event, 'model') ?? getPath(event, 'message', 'model');
+    if (isString(eventModel)) model = eventModel;
+    usage = readUsage(getPath(event, 'message', 'usage'), usage);
+    usage = readUsage(getProp(event, 'usage'), usage);
+  }
+  return {
+    text: text.trim(),
+    ...(model !== undefined && { model }),
+    ...(isTokenUsage(usage) && { usage }),
+  };
 }
 
 /**
@@ -157,10 +179,10 @@ export async function askClaudeSession(
       files: [],
       rendering_mode: 'messages',
     });
-    const text = parseCompletion(eventStream);
-    if (!text) throw new Error('Empty response');
-    if (!settings.keepChats) return { text };
-    return { text, chatUrl: `${CLAUDE_URL}/chat/${conversationId}` };
+    const completion = parseStream(eventStream);
+    if (!completion.text) throw new Error('Empty response');
+    if (!settings.keepChats) return completion;
+    return { ...completion, chatUrl: `${CLAUDE_URL}/chat/${conversationId}` };
   } catch (error) {
     // A cached organization goes stale when the user switches claude.ai accounts.
     const isStaleOrg =

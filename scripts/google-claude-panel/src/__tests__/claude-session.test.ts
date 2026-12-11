@@ -1,6 +1,6 @@
 import { gmStore, resetGm } from '@userscripts/lib/testing/gm-stub';
 import { beforeEach, describe, expect, it, vi } from 'vitest';
-import { askClaudeSession, parseCompletion } from '../claude-session';
+import { askClaudeSession, parseStream } from '../claude-session';
 import { ClaudeError, gmRequest } from '../http';
 import type * as Http from '../http';
 import type { Settings } from '../settings';
@@ -25,7 +25,7 @@ beforeEach(() => {
   vi.spyOn(crypto, 'randomUUID').mockReturnValue('00000000-0000-4000-8000-000000000000');
 });
 
-describe('parseCompletion', () => {
+describe('parseStream', () => {
   it.each([
     [
       'legacy completion events',
@@ -43,13 +43,42 @@ describe('parseCompletion', () => {
       '',
     ],
   ])('reads %s', (_label, stream, expected) => {
-    expect(parseCompletion(stream)).toBe(expected);
+    expect(parseStream(stream).text).toBe(expected);
   });
 
   it('throws the message of an error event', () => {
-    expect(() =>
-      parseCompletion('data: {"type":"error","error":{"message":"Overloaded"}}'),
-    ).toThrow('Overloaded');
+    expect(() => parseStream('data: {"type":"error","error":{"message":"Overloaded"}}')).toThrow(
+      'Overloaded',
+    );
+  });
+});
+
+describe('parseStream model and usage', () => {
+  it('reads them from a Messages API stream', () => {
+    const stream = [
+      'data: {"type":"message_start","message":{"model":"claude-sonnet-9","usage":{"input_tokens":40,"output_tokens":1}}}',
+      'data: {"type":"content_block_delta","delta":{"type":"text_delta","text":"Paris"}}',
+      'data: {"type":"message_delta","delta":{},"usage":{"output_tokens":120}}',
+    ].join('\n');
+    expect(parseStream(stream)).toEqual({
+      text: 'Paris',
+      model: 'claude-sonnet-9',
+      usage: { inputTokens: 40, outputTokens: 120 },
+    });
+  });
+
+  it('reads the model from legacy completion events, with no usage', () => {
+    expect(parseStream('data: {"type":"completion","completion":"Hi","model":"claude-x"}')).toEqual(
+      { text: 'Hi', model: 'claude-x' },
+    );
+  });
+
+  it('leaves usage out when only one count is reported', () => {
+    expect(
+      parseStream(
+        'data: {"type":"completion","completion":"Hi"}\ndata: {"type":"message_delta","usage":{"output_tokens":5}}',
+      ),
+    ).toEqual({ text: 'Hi' });
   });
 });
 

@@ -4,6 +4,8 @@ Removes Google's Gemini AI Overview and puts a Claude answer at the top of the r
 A plain search is sent to Google's "Web" tab (`udm=14`), which has no AI Overview, and the query
 is answered by Claude through your claude.ai login or an Anthropic API key.
 
+![The Claude answer panel above Google's results for "what is Avogadro's constant"](assets/claude-panel.png)
+
 **Install:** [google-claude-panel.user.js](https://github.com/jhyland87/userscripts/releases/latest/download/google-claude-panel.user.js)
 
 The `@name` and `@namespace` match the earlier standalone script, so installing this replaces it
@@ -15,6 +17,9 @@ and keeps its settings.
   results with "Thinking…", then the answer (turn on **Answer every search** to get it every time). Images, News, Videos and the other tabs are left alone.
 - Long answers are clipped; **View more…** expands them.
 - **Continue in Claude ↗** opens claude.ai with the query (or the actual chat, when history is kept).
+- Next to it, in the same faint text, are the model that answered and how many tokens the answer
+  used (hover for the input/output split). The Anthropic API always reports both. With the claude.ai
+  login they appear only when claude.ai's response includes them.
 - The faint version number at the bottom right is the installed script version; it opens this README.
 - Answers are cached per tab, so going back and forward doesn't ask again.
 
@@ -79,6 +84,7 @@ src/
   claude-session.ts  Login mode: organization lookup, chat, event-stream parsing
   answer.ts          Picks the mode; per-tab answer cache
   markdown.ts        Markdown → DOM nodes
+  usage.ts           Token usage: reading it from responses and formatting it
   panel.ts           Panel element, error messages, "View more…"
   panel.css          The panel's stylesheet (imported with ?inline, added by GM.addStyle)
 ```
