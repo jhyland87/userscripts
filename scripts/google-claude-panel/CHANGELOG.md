@@ -1,0 +1,13 @@
+# Changelog
+
+All notable changes to Google → Claude answer panel. Format: [Keep a Changelog](https://keepachangelog.com/en/1.1.0/).
+
+## [Unreleased]
+
+### Changed
+
+- Rewritten in TypeScript and moved into the userscripts monorepo. The `@name` and `@namespace`
+  are unchanged, so installing this build replaces the standalone script and keeps its settings.
+- Uses the promise-based `GM.*` APIs instead of `GM_*`, so your userscript manager will ask you
+  to approve the new grants once.
+- Error messages point to "the userscript manager's menu" instead of naming Tampermonkey.

@@ -1,0 +1,22 @@
+{
+  "name": "generic-utils",
+  "version": "1.0.0",
+  "private": true,
+  "description": "Adds debugging helpers to the DevTools console on every page: findProperty() to search nested objects by key, and findCustomWindowProps() to list the globals a page added to window.",
+  "type": "module",
+  "scripts": {
+    "dev": "vite",
+    "build": "vite build",
+    "pretest": "vite build",
+    "test": "vitest run",
+    "test:watch": "vitest",
+    "type-check": "tsc -p tsconfig.json",
+    "lint": "eslint ."
+  },
+  "dependencies": {
+    "@userscripts/lib": "workspace:*"
+  },
+  "devDependencies": {
+    "@userscripts/tools": "workspace:*"
+  }
+}

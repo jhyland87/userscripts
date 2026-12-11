@@ -1,0 +1,22 @@
+{
+  "name": "google-claude-panel",
+  "version": "2.2.0",
+  "private": true,
+  "description": "Removes Gemini AI Overview (udm=14) and shows a Claude answer at the top of Google results, using your claude.ai login or an Anthropic API key",
+  "type": "module",
+  "scripts": {
+    "dev": "vite",
+    "build": "vite build",
+    "pretest": "vite build",
+    "test": "vitest run",
+    "test:watch": "vitest",
+    "type-check": "tsc -p tsconfig.json",
+    "lint": "eslint ."
+  },
+  "dependencies": {
+    "@userscripts/lib": "workspace:*"
+  },
+  "devDependencies": {
+    "@userscripts/tools": "workspace:*"
+  }
+}

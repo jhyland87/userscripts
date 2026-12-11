@@ -1,0 +1,72 @@
+{
+  "$schema": "https://developer.microsoft.com/json-schemas/tsdoc/v0/tsdoc.schema.json",
+  "tagDefinitions": [
+    {
+      "tagName": "@source",
+      "syntaxKind": "block"
+    },
+    {
+      "tagName": "@todo",
+      "syntaxKind": "block"
+    },
+    {
+      "tagName": "@typeguard",
+      "syntaxKind": "block"
+    },
+    {
+      "tagName": "@subcategory",
+      "syntaxKind": "block"
+    },
+    {
+      "tagName": "@category",
+      "syntaxKind": "block",
+      "allowMultiple": true
+    },
+    {
+      "tagName": "@group",
+      "syntaxKind": "block",
+      "allowMultiple": true
+    },
+    {
+      "tagName": "@module",
+      "syntaxKind": "modifier"
+    }
+  ],
+  "supportForTags": {
+    "@document": true,
+    "@author": true,
+    "@interface": true,
+    "@deprecated": true,
+    "@source": true,
+    "@example": true,
+    "@param": true,
+    "@returns": true,
+    "@throws": true,
+    "@todo": true,
+    "@module": true,
+    "@type": true,
+    "@abstract": true,
+    "@see": true,
+    "@category": true,
+    "@typeparam": true,
+    "@readonly": true,
+    "@defaultValue": true,
+    "@typeguard": true,
+    "@overload": true,
+    "@remarks": true,
+    "@packageDocumentation": true,
+    "@link": true,
+    "@mergeModuleWith": true,
+    "@group": true,
+    "@groupDescription": true,
+    "@categoryDescription": true,
+    "@showGroups": true,
+    "@showCategories": true,
+    "@summary": true,
+    "@internal": true,
+    "@includeCode": true,
+    "@include": true,
+    "@subcategory": true,
+    "@class": true
+  }
+}

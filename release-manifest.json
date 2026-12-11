@@ -1,0 +1,20 @@
+{
+  "scripts": {
+    "amazon-wishlist-search": {
+      "version": "0.7.0",
+      "sha256": "5b8bb404aadb531636456bc9ef9619e57f68a02059416ebe3a5747520b2bb6b4"
+    },
+    "generic-utils": {
+      "version": "1.0.0",
+      "sha256": "6a5f41f052ea1ccf83243dac6e267d81c017596a92c3a512ce8cdb31edeee237"
+    },
+    "news-liberator": {
+      "version": "1.0.0",
+      "sha256": "cd2c655f1616a44278b800f724eba475fbe79f9b9610b183840564f5decf5fc3"
+    },
+    "trackpad-video-scrub": {
+      "version": "1.0.0",
+      "sha256": "54fcbb3fc9ea6aa25c4a85e6815eb649d6b1e1b446cbfdc0b67c97d00e1b05b8"
+    }
+  }
+}

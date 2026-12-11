@@ -1,0 +1,55 @@
+# Userscripts
+
+TypeScript userscripts for [Tampermonkey](https://www.tampermonkey.net/),
+[Violentmonkey](https://violentmonkey.github.io/) and Greasemonkey, built from one monorepo.
+
+## Install
+
+Click a link with a userscript manager installed. Each link always points at the latest release,
+and installed scripts auto-update from it — but only when that script actually changed.
+
+| Script                                                                                                                     | What it does                                                                                                                  |
+| -------------------------------------------------------------------------------------------------------------------------- | ----------------------------------------------------------------------------------------------------------------------------- |
+| [Amazon Wishlist Search](https://github.com/jhyland87/userscripts/releases/latest/download/amazon-wishlist-search.user.js) | Adds a search box to Amazon's "Add to List" wishlist popover. [More](scripts/amazon-wishlist-search/README.md)                |
+| [News Liberator](https://github.com/jhyland87/userscripts/releases/latest/download/news-liberator.user.js)                 | Removes paywalls and clutter from a set of news sites. [More](scripts/news-liberator/README.md)                               |
+| [Trackpad Video Scrub](https://github.com/jhyland87/userscripts/releases/latest/download/trackpad-video-scrub.user.js)     | Two-finger horizontal swipe over a video scrubs it, like QuickTime. [More](scripts/trackpad-video-scrub/README.md)            |
+| [Generic Utils](https://github.com/jhyland87/userscripts/releases/latest/download/generic-utils.user.js)                   | `findProperty()` and `findCustomWindowProps()` in the DevTools console on every page. [More](scripts/generic-utils/README.md) |
+
+## How the repo works
+
+- **pnpm workspaces.** Each script is a package in `scripts/<name>/`. `lib/` holds shared
+  helpers and `tools/` the build and release tooling. There's no Nx or Turborepo: builds take
+  seconds, and `pnpm --filter` covers running one package or all of them.
+- **Build:** Vite and [vite-plugin-monkey](https://github.com/lisonge/vite-plugin-monkey) bundle
+  each script and the lib code it imports into one readable `<name>.user.js`.
+  `tools/define-userscript.ts` fills in the metadata every script shares (version, namespace,
+  update URLs).
+- **Release:** `pnpm release` hashes every build with its `@version` line removed and compares it
+  against `release-manifest.json`.
+  - It bumps the version of each script whose output changed, and only those.
+  - It then moves each changed script's `[Unreleased]` changelog entries under the new version,
+    commits, and tags `release-YYYY.MM.DD`.
+  - Pushing the tag publishes a GitHub Release with **every** script attached. Unchanged scripts
+    are byte-identical and keep their version, so they don't auto-update.
+
+## Develop
+
+```bash
+corepack enable && pnpm install
+pnpm test                        # build + test every package
+pnpm test:pkg news-liberator     # one package (lib, tools, or a script folder)
+pnpm build                       # all scripts → dist/*.user.js
+pnpm build:pkg generic-utils     # one script → scripts/generic-utils/dist/
+pnpm type-check && pnpm lint
+pnpm release --dry               # what the next release would bump
+```
+
+Inside a script folder, `pnpm test`, `pnpm build` and `pnpm dev` (hot-reloading install over
+HTTPS) work on just that script.
+
+Conventions live in [AGENTS.md](AGENTS.md) and [STYLEGUIDE.md](STYLEGUIDE.md). Use
+`/add-userscript` to scaffold a new script.
+
+## License
+
+MIT

@@ -1,0 +1,79 @@
+name: Release
+
+# Publishes a GitHub Release with EVERY userscript attached, so each script's
+# releases/latest/download/<name>.user.js link always resolves. Versions were already bumped by
+# `pnpm release` (only for scripts whose output changed); this checks that and publishes.
+#
+#   pnpm release && git push --follow-tags
+on:
+  push:
+    tags:
+      - 'release-*'
+  workflow_dispatch:
+    inputs:
+      tag:
+        description: 'Existing release-* tag to (re)publish'
+        required: true
+
+permissions:
+  contents: write
+
+jobs:
+  release:
+    runs-on: ubuntu-24.04
+    env:
+      TAG: ${{ inputs.tag || github.ref_name }}
+    steps:
+      - uses: actions/checkout@v7
+        with:
+          ref: ${{ env.TAG }}
+          fetch-depth: 0 # previous release tag + its manifest, for the "changed" column
+
+      - uses: pnpm/action-setup@v6
+
+      - uses: actions/setup-node@v7
+        with:
+          node-version: 22
+          cache: pnpm
+
+      - run: pnpm install --frozen-lockfile
+      - run: pnpm lint
+      - run: pnpm type-check
+      - run: pnpm test
+      - run: pnpm build
+
+      # Every artifact must match release-manifest.json (hash and version), so nothing ships
+      # that `pnpm release` didn't record.
+      - run: pnpm verify-release
+
+      - name: Write release notes and manifest.json
+        env:
+          GITHUB_REF_NAME: ${{ env.TAG }}
+        run: node tools/release-notes.ts
+
+      - name: Publish release
+        uses: softprops/action-gh-release@v3
+        with:
+          tag_name: ${{ env.TAG }}
+          name: ${{ env.TAG }}
+          body_path: release-notes.md
+          files: |
+            dist/*.user.js
+            dist/manifest.json
+          make_latest: true
+
+      # Download what was just published and compare hashes with the local build.
+      - name: Verify published assets
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          mkdir -p published
+          gh release download "$TAG" --dir published --pattern '*.user.js'
+          for f in dist/*.user.js; do
+            name=$(basename "$f")
+            if ! cmp -s "$f" "published/$name"; then
+              echo "::error::$name on the release differs from the build"
+              exit 1
+            fi
+          done
+          echo "All $(ls dist/*.user.js | wc -l) assets verified."

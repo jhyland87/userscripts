@@ -1,0 +1,21 @@
+# Changelog
+
+All notable changes to `@userscripts/tools`. Format: [Keep a Changelog](https://keepachangelog.com/en/1.1.0/).
+
+## [Unreleased]
+
+### Added
+
+- `pnpm ai:sync` / `pnpm ai:check`: generate Claude Code rules from `.cursor/rules/` and Cursor
+  subagents from `.claude/agents/`, and fail CI when the copies drift.
+
+### Changed
+
+- Builds no longer minify CSS imported with `?inline`, so stylesheets stay readable in the
+  built scripts like the rest of the code.
+
+## [0.1.0] - 2026-11-22
+
+### Added
+
+- Initial version.

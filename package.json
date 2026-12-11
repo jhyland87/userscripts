@@ -1,0 +1,49 @@
+{
+  "name": "userscripts",
+  "version": "0.0.0",
+  "private": true,
+  "description": "Monorepo of Greasemonkey / Violentmonkey / Tampermonkey userscripts written in TypeScript",
+  "author": "Justin Hyland",
+  "license": "MIT",
+  "type": "module",
+  "packageManager": "pnpm@11.8.0",
+  "engines": {
+    "node": ">=22.18.0"
+  },
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/jhyland87/userscripts"
+  },
+  "scripts": {
+    "build": "pnpm -r --filter './scripts/*' build && node tools/collect-dist.ts",
+    "build:pkg": "node tools/run-pkg.ts build",
+    "test": "pnpm -r --no-bail test",
+    "test:run": "pnpm -r test",
+    "test:pkg": "node tools/run-pkg.ts test",
+    "test:coverage": "vitest run --coverage",
+    "type-check": "pnpm -r type-check",
+    "lint": "eslint . && node tools/sync-ai-config.ts --check",
+    "format": "prettier --write \"**/*.{ts,mts,json,md,yml}\"",
+    "format:check": "prettier --check \"**/*.{ts,mts,json,md,yml}\"",
+    "release": "node tools/release.ts",
+    "verify-release": "node tools/verify-release.ts",
+    "ai:sync": "node tools/sync-ai-config.ts",
+    "ai:check": "node tools/sync-ai-config.ts --check"
+  },
+  "devDependencies": {
+    "@eslint/js": "^9.26.0",
+    "@types/node": "^22.10.0",
+    "@vitest/coverage-v8": "^4.1.9",
+    "eslint": "^9.26.0",
+    "eslint-plugin-tsdoc": "^0.4.0",
+    "globals": "^16.0.0",
+    "happy-dom": "^20.14.5",
+    "prettier": "^3.5.3",
+    "typescript": "^6.0.3",
+    "typescript-eslint": "^8.26.1",
+    "vite": "^8.0.16",
+    "vite-plugin-mkcert": "^2.1.0",
+    "vite-plugin-monkey": "^8.0.6",
+    "vitest": "^4.1.9"
+  }
+}

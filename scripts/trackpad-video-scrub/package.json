@@ -1,0 +1,22 @@
+{
+  "name": "trackpad-video-scrub",
+  "version": "1.0.0",
+  "private": true,
+  "description": "Two-finger horizontal trackpad swipe over any video to scrub forward/back, like QuickTime on macOS.",
+  "type": "module",
+  "scripts": {
+    "dev": "vite",
+    "build": "vite build",
+    "pretest": "vite build",
+    "test": "vitest run",
+    "test:watch": "vitest",
+    "type-check": "tsc -p tsconfig.json",
+    "lint": "eslint ."
+  },
+  "dependencies": {
+    "@userscripts/lib": "workspace:*"
+  },
+  "devDependencies": {
+    "@userscripts/tools": "workspace:*"
+  }
+}

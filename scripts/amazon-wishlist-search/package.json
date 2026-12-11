@@ -1,0 +1,22 @@
+{
+  "name": "amazon-wishlist-search",
+  "version": "0.7.0",
+  "private": true,
+  "description": "Adds a text input field to the top of the wishlist popover to add a search feature",
+  "type": "module",
+  "scripts": {
+    "dev": "vite",
+    "build": "vite build",
+    "pretest": "vite build",
+    "test": "vitest run",
+    "test:watch": "vitest",
+    "type-check": "tsc -p tsconfig.json",
+    "lint": "eslint ."
+  },
+  "dependencies": {
+    "@userscripts/lib": "workspace:*"
+  },
+  "devDependencies": {
+    "@userscripts/tools": "workspace:*"
+  }
+}

@@ -1,0 +1,85 @@
+name: CI
+
+# Lint, type-check, test and build on every PR and push to main. PRs and pushes only test the
+# packages that changed (plus everything that depends on them, so a lib change tests every
+# script). Run it by hand from the Actions tab to test/build one package or all of them.
+on:
+  push:
+    branches: [main]
+  pull_request:
+  workflow_dispatch:
+    inputs:
+      package:
+        description: 'Package to test and build: "all", "lib", "tools", or a scripts/ folder name'
+        required: true
+        default: all
+
+concurrency:
+  group: ci-${{ github.event.pull_request.number || github.sha }}
+  cancel-in-progress: ${{ github.event_name == 'pull_request' }}
+
+jobs:
+  ci:
+    runs-on: ubuntu-24.04
+    steps:
+      - uses: actions/checkout@v7
+        with:
+          fetch-depth: 0 # release tags + main, for changed-package filtering and the dry run
+
+      - uses: pnpm/action-setup@v6
+
+      - uses: actions/setup-node@v7
+        with:
+          node-version: 22
+          cache: pnpm
+
+      - run: pnpm install --frozen-lockfile
+
+      - name: Pick packages
+        id: filter
+        env:
+          EVENT: ${{ github.event_name }}
+          INPUT: ${{ inputs.package }}
+          BASE: ${{ github.event.pull_request.base.sha || github.event.before }}
+        run: |
+          if [ "$EVENT" = workflow_dispatch ]; then
+            case "$INPUT" in
+              all) FILTER='./**' ;;
+              lib|tools) FILTER="@userscripts/$INPUT" ;;
+              *) FILTER="$INPUT" ;;
+            esac
+          elif [ -z "$BASE" ] || [ "$BASE" = 0000000000000000000000000000000000000000 ]; then
+            FILTER='./**'
+          else
+            # Changed packages and their dependents.
+            FILTER="...[$BASE]"
+          fi
+          echo "filter=$FILTER" >> "$GITHUB_OUTPUT"
+          echo "Testing packages matching: $FILTER"
+
+      - run: pnpm lint
+      - run: pnpm format:check
+
+      # `!userscripts` drops the root package, whose own scripts recurse into every package.
+      - name: Type-check
+        run: pnpm --filter "${{ steps.filter.outputs.filter }}" --filter '!userscripts' --if-present type-check
+
+      # Each package's `test` builds it first (pretest), so this also builds them.
+      - name: Test
+        run: pnpm --filter "${{ steps.filter.outputs.filter }}" --filter '!userscripts' --if-present test
+
+      # The release dry run needs every script built, not just the changed ones.
+      - name: Build all userscripts
+        run: pnpm build
+
+      - name: Release dry run
+        run: pnpm verify-release --dry
+
+      # Installable builds for trying a PR before merging. Uploaded unzipped, one per script.
+      - name: Upload userscripts
+        if: github.event_name != 'push'
+        uses: actions/upload-artifact@v7
+        with:
+          name: userscripts
+          path: dist/*.user.js
+          retention-days: 14

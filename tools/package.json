@@ -1,0 +1,16 @@
+{
+  "name": "@userscripts/tools",
+  "version": "0.1.0",
+  "private": true,
+  "description": "Build, test and release tooling shared by every userscript package",
+  "type": "module",
+  "exports": {
+    "./*": "./*.ts"
+  },
+  "scripts": {
+    "test": "vitest run",
+    "test:watch": "vitest",
+    "type-check": "tsc -p tsconfig.json",
+    "lint": "eslint ."
+  }
+}
