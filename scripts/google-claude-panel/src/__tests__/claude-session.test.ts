@@ -11,7 +11,7 @@ vi.mock('../http', async (importOriginal) => ({
 }));
 
 const request = vi.mocked(gmRequest);
-const settings: Settings = { apiKey: '', model: '', keepChats: false };
+const settings: Settings = { apiKey: '', model: '', keepChats: false, answerAll: false };
 const ORGS = JSON.stringify([
   { uuid: 'org-api', capabilities: ['api'] },
   { uuid: 'org-chat', capabilities: ['chat'] },
@@ -76,10 +76,12 @@ describe('askClaudeSession', () => {
   it('keeps the chat and links to it when history is on', async () => {
     gmStore.set('orgId', 'org-chat');
     request.mockResolvedValueOnce('{}').mockResolvedValueOnce(STREAM);
-    expect(await askClaudeSession('q', { ...settings, keepChats: true })).toEqual({
-      text: 'Paris',
-      chatUrl: 'https://claude.ai/chat/00000000-0000-4000-8000-000000000000',
-    });
+    expect(await askClaudeSession('q', { ...settings, keepChats: true, answerAll: false })).toEqual(
+      {
+        text: 'Paris',
+        chatUrl: 'https://claude.ai/chat/00000000-0000-4000-8000-000000000000',
+      },
+    );
     expect(calls().some((call) => call.startsWith('DELETE'))).toBe(false);
   });
 

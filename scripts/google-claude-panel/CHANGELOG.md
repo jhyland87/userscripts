@@ -4,6 +4,17 @@ All notable changes to Google → Claude answer panel. Format: [Keep a Changelog
 
 ## [Unreleased]
 
+### Changed
+
+- Claude is now asked only when the search reads as a question: it ends with `?` or starts with a
+  question word such as "how", "what", "is" or "can" (contractions like "what's" count). Other
+  searches show no panel and use no Claude usage.
+
+### Added
+
+- **Answer every search, not just questions** menu toggle (off by default) to get an answer for
+  every search, as before.
+
 ## [2.2.1] - 2026-12-11
 
 ### Added

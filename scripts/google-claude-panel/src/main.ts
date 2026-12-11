@@ -3,20 +3,22 @@ import { GM } from 'vite-plugin-monkey/dist/client';
 import { getAnswer } from './answer';
 import { addShowMore, createPanel, mountPanel, showAnswer, showError } from './panel';
 import PANEL_CSS from './panel.css?inline';
-import { getRedirectUrl, getSearchQuery } from './search';
+import { getRedirectUrl, getSearchQuery, isQuestion } from './search';
 import { loadSettings, registerMenu } from './settings';
 
 configureLog({ scopes: ['Google Claude Panel'] });
 
 /**
  * Ask Claude about the search and show the answer above Google's results.
- * The request starts at once, in parallel with the page load.
+ * The request starts at once, in parallel with the page load. Unless "answer every
+ * search" is on, queries that aren't questions get no panel and no request.
  * @param query - The search query.
  * @returns Resolves once the panel shows an answer or an error.
  */
 async function showPanel(query: string): Promise<void> {
   const settings = await loadSettings();
   void registerMenu(settings);
+  if (!settings.answerAll && !isQuestion(query)) return;
   void GM.addStyle(PANEL_CSS);
 
   const panel = createPanel(query);

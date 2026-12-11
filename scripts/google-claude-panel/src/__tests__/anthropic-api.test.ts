@@ -11,7 +11,12 @@ vi.mock('../http', async (importOriginal) => ({
 }));
 
 const request = vi.mocked(gmRequest);
-const settings: Settings = { apiKey: 'test-key', model: '', keepChats: false };
+const settings: Settings = {
+  apiKey: 'test-key',
+  model: '',
+  keepChats: false,
+  answerAll: false,
+};
 const MODELS = JSON.stringify({
   data: [{ id: 'claude-opus-9' }, { id: 'claude-sonnet-9' }, { id: 'claude-sonnet-8' }],
 });

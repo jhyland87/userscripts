@@ -24,6 +24,40 @@ export const OVERFLOW_TOLERANCE_PX = 8;
 /** `udm` value of Google's "Web" tab, which has no AI Overview. */
 export const WEB_RESULTS_MODE = '14';
 
+/** First words that mark a query as a question when it has no question mark. */
+export const QUESTION_STARTERS: ReadonlySet<string> = new Set([
+  'who',
+  'what',
+  'when',
+  'where',
+  'why',
+  'how',
+  'which',
+  'whose',
+  'whom',
+  'is',
+  'are',
+  'was',
+  'were',
+  'am',
+  'do',
+  'does',
+  'did',
+  'can',
+  'could',
+  'will',
+  "won't",
+  'would',
+  'shall',
+  'should',
+  'may',
+  'might',
+  'must',
+  'have',
+  'has',
+  'had',
+]);
+
 export const INSTRUCTIONS =
   'Answer this web search query as a concise answer box above search results. Lead with the direct answer, then brief supporting detail. Use light Markdown (short paragraphs, bullet lists, bold, inline code). No preamble.';
 
@@ -32,6 +66,7 @@ export const STORAGE_KEYS = {
   apiKey: 'apiKey',
   model: 'model',
   keepChats: 'keepChats',
+  answerAll: 'answerAll',
   autoModel: 'autoModel',
   orgId: 'orgId',
 } as const;

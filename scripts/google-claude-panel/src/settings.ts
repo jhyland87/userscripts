@@ -11,6 +11,8 @@ export interface Settings {
   readonly model: string;
   /** Leave each search as a chat in claude.ai history (login mode only). */
   readonly keepChats: boolean;
+  /** Ask Claude about every search; when off, only about queries that read as questions. */
+  readonly answerAll: boolean;
 }
 
 /**
@@ -18,16 +20,22 @@ export interface Settings {
  * @returns The settings, with defaults for anything unset.
  * @example
  * ```typescript
- * const settings = await loadSettings(); // { apiKey: '', model: '', keepChats: false }
+ * const settings = await loadSettings(); // { apiKey: '', model: '', keepChats: false, answerAll: false }
  * ```
  */
 export async function loadSettings(): Promise<Settings> {
-  const [apiKey, model, keepChats] = await Promise.all([
+  const [apiKey, model, keepChats, answerAll] = await Promise.all([
     readStored(STORAGE_KEYS.apiKey, isString),
     readStored(STORAGE_KEYS.model, isString),
     readStored(STORAGE_KEYS.keepChats, isBoolean),
+    readStored(STORAGE_KEYS.answerAll, isBoolean),
   ]);
-  return { apiKey: apiKey ?? '', model: model ?? '', keepChats: keepChats ?? false };
+  return {
+    apiKey: apiKey ?? '',
+    model: model ?? '',
+    keepChats: keepChats ?? false,
+    answerAll: answerAll ?? false,
+  };
 }
 
 /**
@@ -45,18 +53,19 @@ async function promptAndStore(key: string, message: string, current: string): Pr
 }
 
 /**
- * Flip "keep searches in claude.ai history" and reload.
- * @param settings - The current settings.
+ * Flip an on/off setting and reload so it takes effect.
+ * @param key - Storage key to write.
+ * @param current - The value it has now.
  * @returns Resolves once stored.
  */
-async function toggleKeepChats(settings: Settings): Promise<void> {
-  await writeStored(STORAGE_KEYS.keepChats, !settings.keepChats);
+async function toggleAndStore(key: string, current: boolean): Promise<void> {
+  await writeStored(key, !current);
   location.reload();
 }
 
 /**
  * Add the script's entries to the userscript manager's menu. The model entry
- * shows with an API key, the history toggle without one.
+ * shows with an API key, the history toggle without one; the rest always show.
  * @param settings - The current settings, shown in the captions.
  * @returns Resolves once the commands are registered.
  * @example
@@ -65,7 +74,13 @@ async function toggleKeepChats(settings: Settings): Promise<void> {
  * ```
  */
 export async function registerMenu(settings: Settings): Promise<void> {
-  const { apiKey, model, keepChats } = settings;
+  const { apiKey, model, keepChats, answerAll } = settings;
+  await GM.registerMenuCommand(
+    `Answer every search, not just questions: ${answerAll ? 'ON' : 'OFF'}`,
+    () => {
+      void toggleAndStore(STORAGE_KEYS.answerAll, answerAll);
+    },
+  );
   await GM.registerMenuCommand(
     `Anthropic API key: ${apiKey ? 'set' : 'not set (using claude.ai login)'}`,
     () => {
@@ -80,7 +95,7 @@ export async function registerMenu(settings: Settings): Promise<void> {
     await GM.registerMenuCommand(
       `Keep searches in claude.ai history: ${keepChats ? 'ON' : 'OFF'}`,
       () => {
-        void toggleKeepChats(settings);
+        void toggleAndStore(STORAGE_KEYS.keepChats, keepChats);
       },
     );
     return;

@@ -3,7 +3,7 @@ import { ClaudeError } from '../http';
 import { addShowMore, createPanel, mountPanel, showAnswer, showError } from '../panel';
 import type { Settings } from '../settings';
 
-const login: Settings = { apiKey: '', model: '', keepChats: false };
+const login: Settings = { apiKey: '', model: '', keepChats: false, answerAll: false };
 const api: Settings = { ...login, apiKey: 'test-key' };
 
 beforeEach(() => {

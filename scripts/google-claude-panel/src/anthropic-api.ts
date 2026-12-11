@@ -43,7 +43,7 @@ async function anthropicApi(
  * @throws Error when the key has no models at all.
  * @example
  * ```typescript
- * await resolveModel({ apiKey: 'sk-…', model: '', keepChats: false }); // 'claude-sonnet-…'
+ * await resolveModel({ ...settings, model: '' }); // 'claude-sonnet-…'
  * ```
  */
 export async function resolveModel(settings: Settings): Promise<string> {

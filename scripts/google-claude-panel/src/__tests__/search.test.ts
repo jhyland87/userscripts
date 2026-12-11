@@ -1,5 +1,5 @@
 import { describe, expect, it } from 'vitest';
-import { getRedirectUrl, getSearchQuery } from '../search';
+import { getRedirectUrl, getSearchQuery, isQuestion } from '../search';
 
 const SEARCH = 'https://www.google.com/search';
 
@@ -27,5 +27,27 @@ describe('getSearchQuery', () => {
     ['?udm=14', undefined],
   ])('%s -> %s', (search, expected) => {
     expect(getSearchQuery(`${SEARCH}${search}`)).toBe(expected);
+  });
+});
+
+describe('isQuestion', () => {
+  it.each([
+    ['How does this work', true],
+    ['Is it raining?', true],
+    ['best pizza near me?', true],
+    ['  WHAT time is it  ', true],
+    ["what's the capital of France", true],
+    ['isn’t pluto a planet', true],
+    ["can't sleep at night", true],
+    ["won't my car start", true],
+    ["don't stop believin lyrics", true],
+    ['"why" lyrics', true],
+    ['Close the door.', false],
+    ['isotope table', false],
+    ['weather boston', false],
+    ['', false],
+    ['   ', false],
+  ])('%j -> %s', (query, expected) => {
+    expect(isQuestion(query)).toBe(expected);
   });
 });

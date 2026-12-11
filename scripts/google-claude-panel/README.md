@@ -11,8 +11,8 @@ and keeps its settings.
 
 ## Usage
 
-- Search on `www.google.com` as usual. The panel appears above the results with "Thinking…", then
-  the answer. Images, News, Videos and the other tabs are left alone.
+- Search on `www.google.com` as usual. When the search is a question, the panel appears above the
+  results with "Thinking…", then the answer (turn on **Answer every search** to get it every time). Images, News, Videos and the other tabs are left alone.
 - Long answers are clipped; **View more…** expands them.
 - **Continue in Claude ↗** opens claude.ai with the query (or the actual chat, when history is kept).
 - The faint version number at the bottom right is the installed script version; it opens this README.
@@ -47,11 +47,12 @@ and keeps its settings.
 
 All settings are in the userscript manager's menu, and each one reloads the page.
 
-| Menu entry                             | Shown when        | What it does                                                             |
-| -------------------------------------- | ----------------- | ------------------------------------------------------------------------ |
-| **Anthropic API key: set / not set**   | Always            | Set a key to use the API; clear it to go back to the claude.ai login     |
-| **Keep searches in claude.ai history** | No API key is set | ON keeps each search as a chat; OFF (default) deletes it after answering |
-| **API model**                          | An API key is set | A model ID, or blank for the newest Sonnet                               |
+| Menu entry                                  | Shown when        | What it does                                                                                                                                                                                     |
+| ------------------------------------------- | ----------------- | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------ |
+| **Anthropic API key: set / not set**        | Always            | Set a key to use the API; clear it to go back to the claude.ai login                                                                                                                             |
+| **Answer every search, not just questions** | Always            | OFF (default) asks Claude only when the query ends with `?` or starts with a question word (how, what, is, can, …); other searches get no panel and use no Claude usage. ON answers every search |
+| **Keep searches in claude.ai history**      | No API key is set | ON keeps each search as a chat; OFF (default) deletes it after answering                                                                                                                         |
+| **API model**                               | An API key is set | A model ID, or blank for the newest Sonnet                                                                                                                                                       |
 
 The API key is kept in the userscript manager's storage, in plain text.
 

@@ -7,7 +7,7 @@ import type { Settings } from '../settings';
 vi.mock('../anthropic-api', () => ({ askClaudeApi: vi.fn() }));
 vi.mock('../claude-session', () => ({ askClaudeSession: vi.fn() }));
 
-const login: Settings = { apiKey: '', model: '', keepChats: false };
+const login: Settings = { apiKey: '', model: '', keepChats: false, answerAll: false };
 const api: Settings = { ...login, apiKey: 'test-key' };
 
 beforeEach(() => {
