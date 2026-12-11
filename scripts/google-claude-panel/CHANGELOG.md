@@ -4,6 +4,8 @@ All notable changes to Google → Claude answer panel. Format: [Keep a Changelog
 
 ## [Unreleased]
 
+## [2.2.1] - 2026-12-11
+
 ### Added
 
 - The panel footer shows the installed script version in faint text at the bottom right. Clicking
