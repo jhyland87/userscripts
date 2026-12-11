@@ -4,7 +4,7 @@ Removes Google's Gemini AI Overview and puts a Claude answer at the top of the r
 A plain search is sent to Google's "Web" tab (`udm=14`), which has no AI Overview, and the query
 is answered by Claude through your claude.ai login or an Anthropic API key.
 
-![The Claude answer panel above Google's results for "what is Avogadro's constant"](assets/claude-panel.png)
+![The Claude answer panel above Google's results for "why do bees hate bananas"](assets/claude-panel.png)
 
 **Install:** [google-claude-panel.user.js](https://github.com/jhyland87/userscripts/releases/latest/download/google-claude-panel.user.js)
 
