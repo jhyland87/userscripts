@@ -9,8 +9,8 @@
       "sha256": "6a5f41f052ea1ccf83243dac6e267d81c017596a92c3a512ce8cdb31edeee237"
     },
     "google-claude-panel": {
-      "version": "2.2.1",
-      "sha256": "951dcde3d2afb19900665a6d20fc4c09b430b506237cd82612fdfe1d67f5cbdd"
+      "version": "2.2.2",
+      "sha256": "ecbcbcc307badf62552abc8e4e0ed05be11e34e9d76cfaaf45db82d2b984919b"
     },
     "news-liberator": {
       "version": "1.0.0",

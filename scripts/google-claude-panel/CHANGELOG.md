@@ -4,6 +4,8 @@ All notable changes to Google → Claude answer panel. Format: [Keep a Changelog
 
 ## [Unreleased]
 
+## [2.2.2] - 2026-12-11
+
 ### Changed
 
 - Claude is now asked only when the search reads as a question: it ends with `?` or starts with a

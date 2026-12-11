@@ -1,6 +1,6 @@
 {
   "name": "google-claude-panel",
-  "version": "2.2.1",
+  "version": "2.2.2",
   "private": true,
   "description": "Removes Gemini AI Overview (udm=14) and shows a Claude answer at the top of Google results, using your claude.ai login or an Anthropic API key",
   "type": "module",
