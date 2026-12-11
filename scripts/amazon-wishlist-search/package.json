@@ -1,6 +1,6 @@
 {
   "name": "amazon-wishlist-search",
-  "version": "0.7.0",
+  "version": "0.7.1",
   "private": true,
   "description": "Adds a text input field to the top of the wishlist popover to add a search feature",
   "type": "module",

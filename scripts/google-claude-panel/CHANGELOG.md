@@ -4,6 +4,8 @@ All notable changes to Google → Claude answer panel. Format: [Keep a Changelog
 
 ## [Unreleased]
 
+## [2.2.0] - 2026-12-11
+
 ### Changed
 
 - Rewritten in TypeScript and moved into the userscripts monorepo. The `@name` and `@namespace`

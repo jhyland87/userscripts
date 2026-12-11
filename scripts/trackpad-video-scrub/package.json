@@ -1,6 +1,6 @@
 {
   "name": "trackpad-video-scrub",
-  "version": "1.0.0",
+  "version": "1.0.1",
   "private": true,
   "description": "Two-finger horizontal trackpad swipe over any video to scrub forward/back, like QuickTime on macOS.",
   "type": "module",

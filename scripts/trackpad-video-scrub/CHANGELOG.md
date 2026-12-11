@@ -4,6 +4,8 @@ All notable changes to Trackpad Video Scrub. Format: [Keep a Changelog](https://
 
 ## [Unreleased]
 
+## [1.0.1] - 2026-12-11
+
 ### Fixed
 
 - Keeps the original script's `@namespace`, so installing this build replaces an existing

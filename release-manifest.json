@@ -1,20 +1,24 @@
 {
   "scripts": {
     "amazon-wishlist-search": {
-      "version": "0.7.0",
-      "sha256": "5b8bb404aadb531636456bc9ef9619e57f68a02059416ebe3a5747520b2bb6b4"
+      "version": "0.7.1",
+      "sha256": "a4a6ec5d414af8a6028209ddf6ffbd6d09974b3878671259fc78576fe32119b9"
     },
     "generic-utils": {
       "version": "1.0.0",
       "sha256": "6a5f41f052ea1ccf83243dac6e267d81c017596a92c3a512ce8cdb31edeee237"
+    },
+    "google-claude-panel": {
+      "version": "2.2.0",
+      "sha256": "aaa2794507056bd38dc65d214094fdf4e63cea480acadf186ecd29d4e0d756e9"
     },
     "news-liberator": {
       "version": "1.0.0",
       "sha256": "cd2c655f1616a44278b800f724eba475fbe79f9b9610b183840564f5decf5fc3"
     },
     "trackpad-video-scrub": {
-      "version": "1.0.0",
-      "sha256": "54fcbb3fc9ea6aa25c4a85e6815eb649d6b1e1b446cbfdc0b67c97d00e1b05b8"
+      "version": "1.0.1",
+      "sha256": "5eea16fb29681625ca26af7bdd639e9a47eb56fc7a0a60d801cc296c50622017"
     }
   }
 }

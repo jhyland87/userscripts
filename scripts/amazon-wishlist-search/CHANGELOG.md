@@ -12,6 +12,8 @@ someone using the script, one line per change, grouped under **Added** /
 
 ## [Unreleased]
 
+## [0.7.1] - 2026-12-11
+
 ### Changed
 
 - The stylesheet moved into its own `styles.css` file. Nothing looks or behaves differently.
