@@ -9,6 +9,7 @@ describeUserscriptMetadata(import.meta.url, {
     'GM.registerMenuCommand',
     'GM.addStyle',
     'GM.addElement',
+    'GM.info',
   ],
   matches: ['https://www.google.com/search*'],
 });

@@ -15,6 +15,7 @@ and keeps its settings.
   the answer. Images, News, Videos and the other tabs are left alone.
 - Long answers are clipped; **View more…** expands them.
 - **Continue in Claude ↗** opens claude.ai with the query (or the actual chat, when history is kept).
+- The faint version number at the bottom right is the installed script version; it opens this README.
 - Answers are cached per tab, so going back and forward doesn't ask again.
 
 ### Where the answer comes from
@@ -39,6 +40,7 @@ and keeps its settings.
 | `GM.setValue`            | Save them                                                                    |
 | `GM.registerMenuCommand` | The menu entries below                                                       |
 | `GM.addStyle`            | The panel's stylesheet                                                       |
+| `GM.info`                | The version shown in the panel footer                                        |
 | `GM.addElement`          | Build the panel without `innerHTML`, which Google's Trusted Types can block  |
 
 ## Settings and menu commands

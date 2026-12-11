@@ -1,6 +1,10 @@
 /** Origin of the claude.ai web app. */
 export const CLAUDE_URL = 'https://claude.ai';
 
+/** This script's README on GitHub, opened from the version in the panel footer. */
+export const README_URL =
+  'https://github.com/jhyland87/userscripts/tree/main/scripts/google-claude-panel#readme';
+
 /** Base URL of the Anthropic API. */
 export const ANTHROPIC_API_URL = 'https://api.anthropic.com/v1';
 

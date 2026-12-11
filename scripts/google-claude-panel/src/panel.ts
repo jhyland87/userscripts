@@ -1,6 +1,7 @@
 import { el } from '@userscripts/lib/element';
+import { GM } from 'vite-plugin-monkey/dist/client';
 import type { Answer } from './answer';
-import { CLAUDE_URL, HTTP_STATUS, OVERFLOW_TOLERANCE_PX } from './config';
+import { CLAUDE_URL, HTTP_STATUS, OVERFLOW_TOLERANCE_PX, README_URL } from './config';
 import { ClaudeError } from './http';
 import { renderMarkdown } from './markdown';
 import type { Settings } from './settings';
@@ -22,6 +23,17 @@ export interface Panel {
  */
 function externalLink(href: string, text: string): HTMLAnchorElement {
   return el('a', { text, attrs: { href, target: '_blank', rel: 'noopener' } });
+}
+
+/**
+ * The installed script version, linking to the script's README.
+ * @returns The anchor, e.g. `v2.2.0`.
+ */
+function versionLink(): HTMLAnchorElement {
+  const link = externalLink(README_URL, `v${GM.info.script.version}`);
+  link.className = 'cl-version';
+  link.title = 'Google → Claude answer panel: open the README';
+  return link;
 }
 
 /**
@@ -59,7 +71,7 @@ export function createPanel(query: string): Panel {
       el('span', { text: 'Claude' }),
     ),
     body,
-    el('div', { className: 'cl-footer' }, continueLink),
+    el('div', { className: 'cl-footer' }, continueLink, versionLink()),
   );
   const panel: Panel = { root, body, continueLink };
   showMessage(panel, 'Thinking…');

@@ -16,6 +16,7 @@ export default defineUserscriptConfig(import.meta.url, {
       'GM.registerMenuCommand',
       'GM.addStyle',
       'GM.addElement',
+      'GM.info',
     ],
   },
 });

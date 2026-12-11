@@ -57,6 +57,7 @@ export const emitRemoteChange = (key: string, value: unknown): void => {
 };
 
 export const GM = {
+  info: { script: { name: 'Test Script', version: '1.2.3' } },
   getValue: async (key: string, defaultValue?: unknown): Promise<unknown> =>
     fake.store.has(key) ? fake.store.get(key) : defaultValue,
   setValue: async (key: string, value: unknown): Promise<void> => {

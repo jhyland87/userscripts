@@ -16,6 +16,16 @@ describe('createPanel', () => {
     expect(panel.body.textContent).toBe('Thinking…');
     expect(panel.continueLink.href).toBe('https://claude.ai/new?q=a%20%26%20b');
   });
+
+  it('shows the installed version, linking to the README', () => {
+    const version =
+      createPanel('q').root.querySelector<HTMLAnchorElement>('.cl-footer .cl-version')!;
+    expect(version.textContent).toBe('v1.2.3');
+    expect(version.href).toBe(
+      'https://github.com/jhyland87/userscripts/tree/main/scripts/google-claude-panel#readme',
+    );
+    expect(version.target).toBe('_blank');
+  });
 });
 
 describe('mountPanel', () => {
