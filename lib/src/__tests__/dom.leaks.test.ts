@@ -2,6 +2,7 @@ import v8 from 'node:v8';
 import vm from 'node:vm';
 import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest';
 import { onElement, waitForElem } from '../dom';
+import { configureLog } from '../log';
 
 const tick = (ms = 0) => new Promise((resolve) => setTimeout(resolve, ms));
 
@@ -39,6 +40,8 @@ const isCollected = async (ref: WeakRef<object>): Promise<boolean> => {
 };
 
 beforeEach(() => {
+  // onElement debug-logs every match; printing hundreds of elements is slow enough to time out.
+  configureLog({ isDebugEnabled: () => false });
   live.clear();
   vi.stubGlobal('MutationObserver', TrackedMutationObserver);
   document.body.innerHTML = '';
