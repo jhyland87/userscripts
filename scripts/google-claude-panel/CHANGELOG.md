@@ -4,6 +4,8 @@ All notable changes to Google → Claude answer panel. Format: [Keep a Changelog
 
 ## [Unreleased]
 
+## [2.2.3] - 2026-12-11
+
 ### Added
 
 - The panel footer shows the model that answered and how many tokens the answer used, in faint
