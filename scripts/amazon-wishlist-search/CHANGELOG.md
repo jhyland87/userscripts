@@ -12,6 +12,8 @@ someone using the script, one line per change, grouped under **Added** /
 
 ## [Unreleased]
 
+## [0.7.2] - 2026-12-21
+
 ### Changed
 
 - Rebuilt with updated build tools. Nothing changes in how the script behaves.
