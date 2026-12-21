@@ -4,6 +4,8 @@ All notable changes to Reddit Profile Rehydrator. Format: [Keep a Changelog](htt
 
 ## [Unreleased]
 
+## [1.0.1] - 2026-12-21
+
 ### Fixed
 
 - Deleted images are now recognised. Reddit answers them with an "it was probably deleted"

@@ -1,6 +1,6 @@
 {
   "name": "reddit-profile-rehydrator",
-  "version": "1.0.0",
+  "version": "1.0.1",
   "private": true,
   "description": "Shows a redditor's hidden posts and comments on their profile page, restored from the PullPush and Arctic Shift archives.",
   "type": "module",
