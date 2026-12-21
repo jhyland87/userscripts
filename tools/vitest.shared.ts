@@ -28,6 +28,8 @@ export function defineProjectConfig(packageUrl: string, options: ProjectConfigOp
     test: {
       name: options.name,
       environment: options.environment ?? 'node',
+      // happy-dom 21 leaves iframes without a window unless this is on.
+      environmentOptions: { happyDOM: { settings: { enableIframePageLoading: true } } },
       globals: true,
       include: ['src/**/__tests__/**/*.test.ts', 'test/**/*.test.ts', '__tests__/**/*.test.ts'],
       setupFiles: [SETUP],

@@ -1,8 +1,8 @@
 {
   "scripts": {
     "amazon-wishlist-search": {
-      "version": "0.7.1",
-      "sha256": "a4a6ec5d414af8a6028209ddf6ffbd6d09974b3878671259fc78576fe32119b9"
+      "version": "0.7.2",
+      "sha256": "877ea52737e05d1995f4943559a31290943ebc96321d88f8a9770645189ed163"
     },
     "generic-utils": {
       "version": "1.0.0",
@@ -15,6 +15,10 @@
     "news-liberator": {
       "version": "1.0.0",
       "sha256": "cd2c655f1616a44278b800f724eba475fbe79f9b9610b183840564f5decf5fc3"
+    },
+    "reddit-profile-rehydrator": {
+      "version": "1.0.0",
+      "sha256": "87bf57c664328eec2f7655b7e52b7daf2f0130e5e396d4dab9095226b6aeea53"
     },
     "trackpad-video-scrub": {
       "version": "1.0.1",

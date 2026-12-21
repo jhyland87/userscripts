@@ -16,6 +16,11 @@ All notable changes to `@userscripts/tools`. Format: [Keep a Changelog](https://
 - Builds no longer minify CSS imported with `?inline`, so stylesheets stay readable in the
   built scripts like the rest of the code.
 
+### Fixed
+
+- Tests that need an iframe's window work again on happy-dom 21, which no longer loads iframe
+  pages unless asked to.
+
 ## [0.1.0] - 2026-11-22
 
 ### Added
