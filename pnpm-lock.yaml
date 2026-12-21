@@ -97,6 +97,16 @@ importers:
         specifier: workspace:*
         version: link:../../tools
 
+  scripts/reddit-profile-rehydrator:
+    dependencies:
+      '@userscripts/lib':
+        specifier: workspace:*
+        version: link:../../lib
+    devDependencies:
+      '@userscripts/tools':
+        specifier: workspace:*
+        version: link:../../tools
+
   scripts/trackpad-video-scrub:
     dependencies:
       '@userscripts/lib':

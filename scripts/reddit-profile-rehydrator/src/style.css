@@ -1,0 +1,211 @@
+/* Restored items borrow Reddit's own design tokens so they follow its light and dark themes. */
+.rpr-feed {
+  display: block;
+  width: 100%;
+}
+
+.rpr-item {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  margin: 4px 0;
+  padding: 8px 16px;
+  border-radius: 16px;
+  border-bottom: 1px solid var(--color-neutral-border-weak, #2a3236);
+  color: var(--color-neutral-content, #b7cad4);
+  font-size: 14px;
+  line-height: 20px;
+}
+
+.rpr-item:hover {
+  background: var(--color-neutral-background-hover, rgb(127 127 127 / 8%));
+}
+
+.rpr-meta,
+.rpr-byline {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 4px;
+  color: var(--color-neutral-content-weak, #8ba2ad);
+  font-size: 12px;
+  line-height: 16px;
+}
+
+.rpr-byline {
+  display: block;
+}
+
+.rpr-subreddit,
+.rpr-byline strong {
+  color: var(--color-neutral-content-strong, #eef1f3);
+  font-weight: 600;
+  text-decoration: none;
+}
+
+.rpr-thread {
+  color: inherit;
+  text-decoration: none;
+}
+
+.rpr-subreddit:hover,
+.rpr-thread:hover,
+.rpr-title:hover {
+  text-decoration: underline;
+}
+
+.rpr-badge,
+.rpr-tag {
+  padding: 0 8px;
+  border-radius: 999px;
+  background: var(--color-secondary-background, rgb(127 127 127 / 20%));
+  font-size: 12px;
+  font-weight: 600;
+  line-height: 20px;
+}
+
+.rpr-badge {
+  margin-left: auto;
+}
+
+.rpr-tags {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 4px;
+}
+
+.rpr-nsfw,
+.rpr-removed {
+  background: transparent;
+  color: var(--color-danger-content, #ff4f40);
+  box-shadow: inset 0 0 0 1px currentcolor;
+}
+
+.rpr-title {
+  color: var(--color-neutral-content-strong, #eef1f3);
+  font-size: 18px;
+  font-weight: 600;
+  line-height: 24px;
+  text-decoration: none;
+  overflow-wrap: anywhere;
+}
+
+.rpr-body {
+  overflow-wrap: anywhere;
+  white-space: pre-wrap;
+}
+
+.rpr-body p {
+  margin: 0 0 8px;
+}
+
+.rpr-body p:last-child {
+  margin-bottom: 0;
+}
+
+.rpr-clamped {
+  display: -webkit-box;
+  overflow: hidden;
+  -webkit-box-orient: vertical;
+  -webkit-line-clamp: 6;
+}
+
+.rpr-link {
+  color: var(--color-a-default, #629fff);
+}
+
+.rpr-outbound {
+  font-size: 12px;
+}
+
+.rpr-media {
+  position: relative;
+  display: flex;
+  justify-content: center;
+  overflow: hidden;
+  border-radius: 16px;
+  background: var(--color-media-background, #000);
+}
+
+.rpr-image {
+  max-width: 100%;
+  max-height: 540px;
+  object-fit: contain;
+}
+
+.rpr-gallery-count {
+  position: absolute;
+  top: 12px;
+  right: 12px;
+  padding: 2px 8px;
+  border-radius: 999px;
+  background: rgb(0 0 0 / 60%);
+  color: #fff;
+  font-size: 12px;
+}
+
+.rpr-gallery-button {
+  position: absolute;
+  top: 50%;
+  width: 32px;
+  height: 32px;
+  border: 0;
+  border-radius: 50%;
+  background: rgb(0 0 0 / 60%);
+  color: #fff;
+  font-size: 20px;
+  line-height: 1;
+  cursor: pointer;
+  transform: translateY(-50%);
+}
+
+.rpr-gallery-previous {
+  left: 12px;
+}
+
+.rpr-gallery-next {
+  right: 12px;
+}
+
+.rpr-notice,
+.rpr-status {
+  color: var(--color-neutral-content-weak, #8ba2ad);
+  font-size: 12px;
+}
+
+.rpr-status {
+  padding: 16px;
+  text-align: center;
+}
+
+.rpr-status:empty {
+  padding: 0;
+}
+
+.rpr-actions {
+  display: flex;
+  gap: 8px;
+}
+
+.rpr-pill {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  height: 32px;
+  padding: 0 12px;
+  border-radius: 999px;
+  background: var(--color-secondary-background, rgb(127 127 127 / 20%));
+  color: var(--color-secondary-onBackground, inherit);
+  font-size: 12px;
+  font-weight: 600;
+  text-decoration: none;
+}
+
+.rpr-icon {
+  width: 16px;
+  height: 16px;
+  fill: none;
+  stroke: currentcolor;
+  stroke-width: 1.5;
+  stroke-linejoin: round;
+}
