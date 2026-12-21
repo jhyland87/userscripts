@@ -30,6 +30,66 @@
     {
       "tagName": "@module",
       "syntaxKind": "modifier"
+    },
+    {
+      "tagName": "@author",
+      "syntaxKind": "block"
+    },
+    {
+      "tagName": "@document",
+      "syntaxKind": "block"
+    },
+    {
+      "tagName": "@type",
+      "syntaxKind": "block"
+    },
+    {
+      "tagName": "@mergeModuleWith",
+      "syntaxKind": "block"
+    },
+    {
+      "tagName": "@groupDescription",
+      "syntaxKind": "block"
+    },
+    {
+      "tagName": "@categoryDescription",
+      "syntaxKind": "block"
+    },
+    {
+      "tagName": "@summary",
+      "syntaxKind": "block"
+    },
+    {
+      "tagName": "@interface",
+      "syntaxKind": "modifier"
+    },
+    {
+      "tagName": "@abstract",
+      "syntaxKind": "modifier"
+    },
+    {
+      "tagName": "@overload",
+      "syntaxKind": "modifier"
+    },
+    {
+      "tagName": "@showGroups",
+      "syntaxKind": "modifier"
+    },
+    {
+      "tagName": "@showCategories",
+      "syntaxKind": "modifier"
+    },
+    {
+      "tagName": "@class",
+      "syntaxKind": "modifier"
+    },
+    {
+      "tagName": "@includeCode",
+      "syntaxKind": "inline"
+    },
+    {
+      "tagName": "@include",
+      "syntaxKind": "inline"
     }
   ],
   "supportForTags": {
