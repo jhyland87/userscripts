@@ -1,5 +1,5 @@
 import { describe, expect, it, vi } from 'vitest';
-import { decodeUrl, extractImages, findLiveImages, type PostImage } from '../media';
+import { decodeUrl, extractImages, findLiveImages, probeImage, type PostImage } from '../media';
 
 const sizes = (base: string): Array<{ u: string; x: number; y: number }> =>
   [108, 216, 640, 1080, 1440].map((x) => ({
@@ -140,4 +140,37 @@ describe('findLiveImages', () => {
     expect(await findLiveImages(images, async () => false)).toEqual([]);
     expect(await findLiveImages([], vi.fn())).toEqual([]);
   });
+});
+
+describe('probeImage on Reddit hosts', () => {
+  const url = 'https://preview.redd.it/abc.jpg?width=108&s=1';
+
+  it.each([
+    [200, true],
+    [404, false],
+    [403, false],
+    [410, false],
+    [429, true],
+    [500, true],
+  ])('status %i -> %s', async (status, expected) => {
+    const requestStatus = vi.fn(async () => status);
+    expect(await probeImage(url, requestStatus)).toBe(expected);
+    expect(requestStatus).toHaveBeenCalledWith(url);
+  });
+
+  it('treats a failed status check as a live image', async () => {
+    expect(
+      await probeImage(url, async () => {
+        throw new Error('Network error');
+      }),
+    ).toBe(true);
+  });
+
+  it.each(['https://i.redd.it/abc.png', 'https://external-preview.redd.it/x.jpg?s=1'])(
+    'asks for the status of %s',
+    async (target) => {
+      const requestStatus = vi.fn(async () => 404);
+      expect(await probeImage(target, requestStatus)).toBe(false);
+    },
+  );
 });

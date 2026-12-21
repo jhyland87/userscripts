@@ -19,9 +19,10 @@ account's history and adds whatever Reddit itself isn't showing:
   scroll, fetching older archive pages (100 items each) only when needed.
 - Each restored item carries a **Restored** badge naming the archive it came from, and shows the
   score and comment count from when it was archived.
-- Image and gallery posts are checked before they are shown: the smallest copy of each image is
-  loaded, and when that is gone (Reddit answers 404) the image's other sizes are not tried. A
-  gallery shows only the images that still load.
+- Image and gallery posts are checked before they are shown: Reddit is asked for the status of
+  the smallest copy of each image, and when that is gone (a 404, which Reddit serves with an "it
+  was probably deleted" picture) the image's other sizes are not tried. A gallery shows only the
+  images that still exist.
 
 Arctic Shift is asked first; PullPush is used when it fails or knows nothing about the account. PullPush often times out on 100-item pages, so a failed request is repeated once for 25 items.
 
@@ -38,12 +39,12 @@ the ones recorded when the item was archived.
 
 ## Metadata
 
-| Key        | Value                                                                                                                                                                                                                                                                         |
-| ---------- | ----------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
-| `@match`   | `https://www.reddit.com/*`: Reddit is a single-page app, so the script runs on every page and profiles are opened without a reload                                                                                                                                            |
-| `@grant`   | `GM.xmlHttpRequest`: fetches the archives (cross-origin); `GM.getValue`, `GM.setValue`, `GM.deleteValue`, `GM.listValues`: cache and settings storage; `GM.registerMenuCommand`: settings menu; `GM.addStyle`: styles for restored items; `GM.addElement`: adds page elements |
-| `@connect` | `api.pullpush.io`, `arctic-shift.photon-reddit.com`: the two archive APIs                                                                                                                                                                                                     |
-| `@run-at`  | `document-idle`                                                                                                                                                                                                                                                               |
+| Key        | Value                                                                                                                                                                                                                                                                                                 |
+| ---------- | ----------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| `@match`   | `https://www.reddit.com/*`: Reddit is a single-page app, so the script runs on every page and profiles are opened without a reload                                                                                                                                                                    |
+| `@grant`   | `GM.xmlHttpRequest`: fetches the archives and checks image status (cross-origin); `GM.getValue`, `GM.setValue`, `GM.deleteValue`, `GM.listValues`: cache and settings storage; `GM.registerMenuCommand`: settings menu; `GM.addStyle`: styles for restored items; `GM.addElement`: adds page elements |
+| `@connect` | `api.pullpush.io`, `arctic-shift.photon-reddit.com`: the two archive APIs; `redd.it`: checking whether a post's images still exist                                                                                                                                                                    |
+| `@run-at`  | `document-idle`                                                                                                                                                                                                                                                                                       |
 
 ## Settings and menu commands
 

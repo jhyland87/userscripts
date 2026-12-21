@@ -1,5 +1,6 @@
 import { getProp, isRecord, isString } from '@userscripts/lib/guards';
 import { MAX_IMAGE_WIDTH } from './config';
+import { headStatus } from './http';
 
 /** One image of a post, as two sizes of the same file. */
 export interface PostImage {
@@ -18,6 +19,10 @@ interface SizedUrl {
   readonly width: number;
 }
 
+/** Hosts Reddit serves post images from (covered by `@connect redd.it`). */
+const REDDIT_MEDIA_HOST = /^https:\/\/(?:[a-z0-9-]+\.)?redd\.it\//i;
+/** Statuses that mean the image no longer exists. */
+const GONE_STATUSES: ReadonlySet<number> = new Set([403, 404, 410]);
 const IMAGE_URL = /^https?:\/\/[^?#]+\.(?:jpe?g|png|gif|webp)(?:[?#]|$)/i;
 
 /**
@@ -113,15 +118,12 @@ export function extractImages(raw: unknown): PostImage[] {
 }
 
 /**
- * Check whether an image still exists by loading it.
+ * Check whether an image loads in an `<img>`. Used for hosts other than Reddit's,
+ * which this script may not request directly.
  * @param url - Image URL.
- * @returns `true` once it loads, `false` when it errors (deleted images answer 404).
- * @example
- * ```typescript
- * await probeImage('https://preview.redd.it/gone.jpg?width=108'); // false
- * ```
+ * @returns `true` once it loads, `false` when it errors.
  */
-export function probeImage(url: string): Promise<boolean> {
+function loadsAsImage(url: string): Promise<boolean> {
   return new Promise((resolve) => {
     const image = new Image();
     image.onload = () => resolve(true);
@@ -129,6 +131,31 @@ export function probeImage(url: string): Promise<boolean> {
     image.referrerPolicy = 'no-referrer';
     image.src = url;
   });
+}
+
+/**
+ * Check whether an image still exists. Reddit answers a deleted image with a
+ * 404 that still carries a picture ("…it was probably deleted"), which an
+ * `<img>` shows as if it had loaded, so Reddit's hosts are asked for the status.
+ * @param url - Image URL.
+ * @param requestStatus - Fetches the HTTP status of a URL.
+ * @returns `false` when the image is gone; `true` when it exists or the check itself failed.
+ * @example
+ * ```typescript
+ * await probeImage('https://preview.redd.it/gone.jpg?width=108'); // false
+ * ```
+ */
+export async function probeImage(
+  url: string,
+  requestStatus: (url: string) => Promise<number> = headStatus,
+): Promise<boolean> {
+  if (!REDDIT_MEDIA_HOST.test(url)) return loadsAsImage(url);
+  try {
+    return !GONE_STATUSES.has(await requestStatus(url));
+  } catch {
+    // A failed check says nothing about the image; let the feed try to show it.
+    return true;
+  }
 }
 
 /**

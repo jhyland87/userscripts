@@ -43,3 +43,26 @@ export function getJson(url: string): Promise<unknown> {
     });
   });
 }
+
+/**
+ * Ask a cross-origin server for a URL's status without downloading the body.
+ * @param url - Absolute URL (its host must be listed in `@connect`).
+ * @returns The HTTP status code.
+ * @throws Error on a network failure or timeout.
+ * @example
+ * ```typescript
+ * await headStatus('https://preview.redd.it/gone.jpg?width=108'); // 404
+ * ```
+ */
+export function headStatus(url: string): Promise<number> {
+  return new Promise((resolve, reject) => {
+    void GM.xmlHttpRequest({
+      method: 'HEAD',
+      url,
+      timeout: REQUEST_TIMEOUT_MS,
+      onload: (response) => resolve(response.status),
+      onerror: () => reject(new Error('Network error')),
+      ontimeout: () => reject(new Error('Request timed out')),
+    });
+  });
+}

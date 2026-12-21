@@ -6,7 +6,7 @@ export default defineUserscriptConfig(import.meta.url, {
     match: ['https://www.reddit.com/*'],
     // Reddit is a single-page app, so the script must already be running when a profile is opened.
     'run-at': 'document-idle',
-    connect: ['api.pullpush.io', 'arctic-shift.photon-reddit.com'],
+    connect: ['api.pullpush.io', 'arctic-shift.photon-reddit.com', 'redd.it'],
     grant: [
       'GM.xmlHttpRequest',
       'GM.getValue',
