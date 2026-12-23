@@ -16,6 +16,7 @@ and installed scripts auto-update from it — but only when that script actually
 | [News Liberator](https://github.com/jhyland87/userscripts/releases/latest/download/news-liberator.user.js)                       | 1.0.0   | Removes paywalls and clutter from a set of news sites. [More](scripts/news-liberator/README.md)                                                             |
 | [Reddit Profile Rehydrator](https://github.com/jhyland87/userscripts/releases/latest/download/reddit-profile-rehydrator.user.js) | 1.0.1   | Shows a redditor's hidden posts and comments on their profile, restored from PullPush and Arctic Shift. [More](scripts/reddit-profile-rehydrator/README.md) |
 | [Trackpad Video Scrub](https://github.com/jhyland87/userscripts/releases/latest/download/trackpad-video-scrub.user.js)           | 1.0.1   | Two-finger horizontal swipe over a video scrubs it, like QuickTime. [More](scripts/trackpad-video-scrub/README.md)                                          |
+| [WebRTC Logger](https://github.com/jhyland87/userscripts/releases/latest/download/webrtc-logger.user.js)                         | 1.0.0   | Logs WebRTC peer connections, SDP, ICE candidates and data-channel traffic to the console. [More](scripts/webrtc-logger/README.md)                          |
 
 The versions are the latest released ones; `pnpm release` updates this column.
 
