@@ -23,6 +23,10 @@
     "trackpad-video-scrub": {
       "version": "1.0.1",
       "sha256": "5eea16fb29681625ca26af7bdd639e9a47eb56fc7a0a60d801cc296c50622017"
+    },
+    "webrtc-logger": {
+      "version": "1.0.0",
+      "sha256": "0bc674d8e82ca2d09f939abe52796662c1f29dc592a92aeafca607a345f19346"
     }
   }
 }
