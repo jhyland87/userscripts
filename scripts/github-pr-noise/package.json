@@ -1,0 +1,25 @@
+{
+  "name": "github-pr-noise",
+  "version": "1.0.0",
+  "private": true,
+  "description": "Collapses tests, lockfiles, docs and other noise files in GitHub pull request, commit and compare diffs, and shows a noise-free diffstat (also on PR lists, which can be sorted by it).",
+  "type": "module",
+  "scripts": {
+    "dev": "vite",
+    "build": "vite build",
+    "pretest": "vite build",
+    "test": "vitest run",
+    "test:watch": "vitest",
+    "type-check": "tsc -p tsconfig.json",
+    "lint": "eslint ."
+  },
+  "dependencies": {
+    "@userscripts/lib": "workspace:*",
+    "p-queue": "^10.0.0",
+    "picomatch": "^4.0.7"
+  },
+  "devDependencies": {
+    "@types/picomatch": "^4.0.3",
+    "@userscripts/tools": "workspace:*"
+  }
+}
