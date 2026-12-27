@@ -15,5 +15,8 @@ Read `AGENTS.md` for the layout, commands and invariants; `STYLEGUIDE.md` for Ty
   `.claude/rules/**` (generated from `.cursor/rules/**`) and `.cursor/agents/**` (generated from
   `.claude/agents/**`). After changing a rule or subagent source, run `pnpm ai:sync`.
 - **Check `lib/` before writing a helper**, and prefer GM APIs over hand-rolled logic.
+- **Don't build what a good public module already does.** If a well-maintained npm package
+  supports a piece of functionality (e.g. `p-queue` for concurrency limits, `picomatch` for
+  globs), depend on it instead of writing it from scratch in the repo.
 - Every package change that a user would notice gets an `[Unreleased]` entry in that package's
   `CHANGELOG.md` (the `changelog-entry` skill).
