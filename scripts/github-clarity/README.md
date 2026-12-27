@@ -1,12 +1,14 @@
-# GitHub PR Noise Collapser
+# GitHub Clarity
 
-Collapses "noise" files (tests, snapshots, lockfiles, docs, generated API specs, tool configs) in
-GitHub diffs, and shows a diffstat that counts only the remaining code. Works on github.com and on
-GitHub Enterprise (Cloud and Server).
+Small enhancements that make GitHub's UI easier to read. Works on github.com and on GitHub
+Enterprise (Cloud and Server).
+
+So far it has one feature set, for diffs: it collapses "noise" files (tests, snapshots, lockfiles,
+docs, generated API specs, tool configs) and shows a diffstat that counts only the remaining code.
 
 ## Install
 
-[github-pr-noise.user.js](https://github.com/jhyland87/userscripts/releases/latest/download/github-pr-noise.user.js)
+[github-clarity.user.js](https://github.com/jhyland87/userscripts/releases/latest/download/github-clarity.user.js)
 
 ## Usage
 
@@ -75,8 +77,8 @@ None.
 ## Development
 
 ```bash
-pnpm test:pkg github-pr-noise           # build + tests
-pnpm --filter github-pr-noise dev       # hot-reloading install
+pnpm test:pkg github-clarity           # build + tests
+pnpm --filter github-clarity dev       # hot-reloading install
 ```
 
 GitHub renders these pages in two ways, and both are supported: classic server-rendered pages

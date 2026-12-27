@@ -2,7 +2,7 @@ import { defineUserscriptConfig } from '@userscripts/tools/define-userscript';
 
 export default defineUserscriptConfig(import.meta.url, {
   userscript: {
-    name: 'GitHub PR Noise Collapser',
+    name: 'GitHub Clarity',
     match: ['https://github.com/*', 'https://*.ghe.com/*'],
     // GitHub Enterprise Server hosts such as github.example.com; @match cannot express these.
     include: [/^https:\/\/github\.[^/]+\/.*$/],

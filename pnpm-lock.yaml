@@ -77,7 +77,7 @@ importers:
         specifier: workspace:*
         version: link:../../tools
 
-  scripts/github-pr-noise:
+  scripts/github-clarity:
     dependencies:
       '@userscripts/lib':
         specifier: workspace:*

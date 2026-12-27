@@ -202,7 +202,11 @@ export async function applyListSort(): Promise<void> {
   if (signature === sortSignature) return;
   sortSignature = signature;
 
-  const original = originalOrder.get(container);
+  // A remembered order only applies while it still covers the rows shown;
+  // after the list re-renders with other rows, GitHub's order is the current one.
+  const remembered = originalOrder.get(container);
+  const original =
+    remembered && own.every((row) => remembered.includes(row)) ? remembered : undefined;
   if (!key) {
     if (original) container.append(...original.filter((row) => own.includes(row)));
     return;

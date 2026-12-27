@@ -5,7 +5,7 @@ import { embeddedListSha, isSha } from './embedded';
 import { fetchDiff } from './fetch-diff';
 import { isNoise, patternsSignature } from './noise';
 import { diffSpans, errorMessage, statTitle } from './render';
-import { pullLinkBase } from './routes';
+import { isPullList, pullLinkBase } from './routes';
 import { settings } from './settings';
 import { readStat, writeStat } from './stat-cache';
 
@@ -15,7 +15,10 @@ const ROW = `${CLASSIC_ROW}, li[class*="listItem"]`;
 const STAT_CLASS = 'noise-free-list-diffstat';
 const WRAP_CLASS = 'noise-free-list-wrap';
 const RIGHT_CLASS = 'noise-free-list-right';
-const META_CLASS = 'noise-free-list-meta';
+// Marks a stat placed in a React row. Its cell is styled through `:has()`, since
+// React rewrites the cell's own class list whenever the list re-renders.
+const REACT_STAT_CLASS = 'noise-free-list-react';
+const CELL = `:has(> .${REACT_STAT_CLASS})`;
 // GitHub marks the React list with this while its compact view is on.
 const COMPACT = "[data-density='compact']";
 const SMALL_CLASS = 'noise-free-list-small';
@@ -59,15 +62,15 @@ export const LIST_CSS = `
      wide enough for the stat plus any comment count. The stat is pinned to its
      left edge, so it starts at the same place in every row, with or without
      comments. The compact view keeps its own columns, so it is left alone. */
-  :root:not(:has(${COMPACT})) .${META_CLASS} {
+  :root:not(:has(${COMPACT})) ${CELL} {
     justify-content: flex-start !important;
     box-sizing: border-box;
     width: calc(var(--noise-free-icon) + var(--noise-free-add) + var(--noise-free-del) + 110px);
   }
   /* Centered, the three-line stat spans the title and subtitle lines exactly. */
-  .${META_CLASS} > .${STAT_CLASS} { flex: none; align-self: center; margin-right: auto; }
-  ${COMPACT} .${META_CLASS} > .${STAT_CLASS} { margin-right: 12px; }
-  .${META_CLASS} .noise-free-list-grid { display: grid; }
+  .${REACT_STAT_CLASS} { flex: none; align-self: center; margin-right: auto; }
+  ${COMPACT} .${REACT_STAT_CLASS} { margin-right: 12px; }
+  .${REACT_STAT_CLASS} .noise-free-list-grid { display: grid; }
   .noise-free-list-grid {
     display: inline-grid;
     grid-template-columns: var(--noise-free-icon) var(--noise-free-add) var(--noise-free-del);
@@ -207,7 +210,7 @@ function listStatEl(row: HTMLElement): HTMLElement {
     // The trailing grid cell; it is empty when the row has no comment count.
     const metadata =
       row.querySelector('[class*="metadata__"]')?.parentElement ?? row.lastElementChild ?? row;
-    metadata.classList.add(META_CLASS);
+    stat.classList.add(REACT_STAT_CLASS);
     metadata.prepend(stat);
     return stat;
   }
@@ -326,8 +329,8 @@ export function applyListFontSize(): void {
 }
 
 /**
- * Start tracking any pull request rows that do not have a stat yet (when list
- * stats are enabled). Compact-view rows are skipped, and cleared, unless the
+ * On pull request lists, start tracking any rows that do not have a stat yet
+ * (when list stats are enabled). Compact-view rows are skipped, and cleared, unless the
  * compact setting is on.
  * @example
  * ```typescript
@@ -335,7 +338,8 @@ export function applyListFontSize(): void {
  * ```
  */
 export function ensureListStats(): void {
-  if (!settings.listStats) return;
+  // Other pages (e.g. Actions runs) use the same list markup and link to PRs.
+  if (!settings.listStats || !isPullList(location.pathname)) return;
   for (const row of listRows()) {
     if (!settings.compactListStats && row.closest(COMPACT)) {
       if (row.dataset.noiseStat !== undefined) clearRow(row);
@@ -363,7 +367,6 @@ function clearRow(row: HTMLElement): void {
   const wrap = row.querySelector(`.${WRAP_CLASS}`);
   if (!wrap) {
     row.querySelector(`.${STAT_CLASS}`)?.remove();
-    row.querySelector(`.${META_CLASS}`)?.classList.remove(META_CLASS);
     return;
   }
   wrap.parentElement?.classList.remove(RIGHT_CLASS);

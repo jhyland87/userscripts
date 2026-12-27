@@ -20,7 +20,7 @@ import {
   settings,
 } from './settings';
 
-configureLog({ scopes: ['GitHub PR Noise Collapser'] });
+configureLog({ scopes: ['GitHub Clarity'] });
 
 const actions: MenuActions = {
   setMode: (mode: Mode): void => {

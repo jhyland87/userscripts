@@ -1,7 +1,7 @@
 import { describeUserscriptMetadata } from '@userscripts/tools/metadata-test';
 
 describeUserscriptMetadata(import.meta.url, {
-  name: 'GitHub PR Noise Collapser',
+  name: 'GitHub Clarity',
   grants: [
     'GM.addElement',
     'GM.addStyle',
