@@ -6,6 +6,10 @@ Enterprise (Cloud and Server).
 So far it has one feature set, for diffs: it collapses "noise" files (tests, snapshots, lockfiles,
 docs, generated API specs, tool configs) and shows a diffstat that counts only the remaining code.
 
+Collapsing those files also makes a pull request faster to open: GitHub loads a pull request's
+diffs progressively, and it does not have to load the diff of a file that is collapsed, so the
+page spends its time on the code changes.
+
 ## Install
 
 [github-clarity.user.js](https://github.com/jhyland87/userscripts/releases/latest/download/github-clarity.user.js)
