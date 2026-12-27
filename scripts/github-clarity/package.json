@@ -1,6 +1,6 @@
 {
   "name": "github-clarity",
-  "version": "1.0.0",
+  "version": "1.0.1",
   "private": true,
   "description": "Makes GitHub easier to read. Collapses tests, lockfiles, docs and other noise files in pull request, commit and compare diffs, and shows a noise-free diffstat (also on PR lists, which can be sorted by it).",
   "type": "module",

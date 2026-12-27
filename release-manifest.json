@@ -9,8 +9,8 @@
       "sha256": "6a5f41f052ea1ccf83243dac6e267d81c017596a92c3a512ce8cdb31edeee237"
     },
     "github-clarity": {
-      "version": "1.0.0",
-      "sha256": "45a85cc2e818c1b188804ff9fde0308306768d0b5790454f80773b5c34c42899"
+      "version": "1.0.1",
+      "sha256": "a4169ac505fb2f71df67e762c6ad0e3ac9b9cf398bb826581cf6a7cf8040eeaf"
     },
     "google-claude-panel": {
       "version": "2.2.3",

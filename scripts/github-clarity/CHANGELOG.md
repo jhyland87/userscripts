@@ -4,6 +4,8 @@ All notable changes to GitHub Clarity. Format: [Keep a Changelog](https://keepac
 
 ## [Unreleased]
 
+## [1.0.1] - 2026-12-27
+
 ### Changed
 
 - Diffstats in GitHub's compact pull request list view and the change-size sorts in the Sort menu
