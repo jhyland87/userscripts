@@ -51,12 +51,14 @@ describe('caption', () => {
 
 describe('loadSettings', () => {
   it.each<[unknown, unknown, boolean, boolean]>([
-    [undefined, undefined, true, false],
-    [false, true, false, true],
-    ['false', 'true', true, false],
-  ])('stored %j / %j → %s / %s', async (stats, sort, listStats, sizeSort) => {
-    if (stats !== undefined) gmStore.set('listStats', stats);
-    if (sort !== undefined) gmStore.set('listSizeSort', sort);
+    [undefined, undefined, true, true],
+    [true, true, false, false],
+    [false, false, true, true],
+    ['yes', 1, false, false],
+    ['', 0, true, true],
+  ])('stored disabled %j / %j → %s / %s', async (statsOff, sortOff, listStats, sizeSort) => {
+    if (statsOff !== undefined) gmStore.set('listStatsDisabled', statsOff);
+    if (sortOff !== undefined) gmStore.set('listSizeSortDisabled', sortOff);
     await loadSettings();
     expect(settings).toMatchObject({ listStats, sizeSort });
   });
@@ -89,19 +91,24 @@ describe('list font size', () => {
 
 describe('compact list stats', () => {
   it.each<[unknown, boolean]>([
-    [undefined, false],
-    [true, true],
-    ['true', false],
-  ])('stored %j loads as %s', async (stored, expected) => {
-    if (stored !== undefined) gmStore.set('listStatsCompact', stored);
+    [undefined, true],
+    [false, true],
+    [true, false],
+    ['yes', false],
+    ['', true],
+  ])('stored disabled=%j loads as %s', async (stored, expected) => {
+    if (stored !== undefined) gmStore.set('listStatsCompactDisabled', stored);
     await loadSettings();
     expect(settings.compactListStats).toBe(expected);
   });
 
   it('updates and persists the flag', () => {
+    saveCompactListStats(false);
+    expect(settings.compactListStats).toBe(false);
+    expect(gmStore.get('listStatsCompactDisabled')).toBe(true);
     saveCompactListStats(true);
     expect(settings.compactListStats).toBe(true);
-    expect(gmStore.get('listStatsCompact')).toBe(true);
+    expect(gmStore.get('listStatsCompactDisabled')).toBe(false);
   });
 
   it('is toggled by its menu command', async () => {
@@ -117,8 +124,8 @@ describe('saving', () => {
     saveListStats(false);
     saveSizeSort(true);
     expect(settings).toMatchObject({ listStats: false, sizeSort: true });
-    expect(gmStore.get('listStats')).toBe(false);
-    expect(gmStore.get('listSizeSort')).toBe(true);
+    expect(gmStore.get('listStatsDisabled')).toBe(true);
+    expect(gmStore.get('listSizeSortDisabled')).toBe(false);
   });
 });
 

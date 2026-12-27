@@ -193,9 +193,10 @@ describe('ensureListStats', () => {
     expect(fetchMock).toHaveBeenCalledTimes(count);
   });
 
-  it('clears a stat when the list turns compact', async () => {
+  it('clears a stat when the list turns compact and compact stats are off', async () => {
     document.body.innerHTML = reactList(reactRow(1));
-    const { ensureListStats } = await load();
+    const { ensureListStats, settings } = await load();
+    settings.compactListStats = false;
     ensureListStats();
     await rendered(1);
     document.querySelector('ul')?.setAttribute('data-density', 'compact');

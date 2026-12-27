@@ -57,9 +57,12 @@ An Enterprise Server on a host that does not start with `github.` is not matched
 | ------------------------------------------------------ | ------- | -------------------------------------------------------------------------------------------------------------------- |
 | Collapse noise / Expand all files / Collapse all files | noise   | The collapse mode; lasts until the page is reloaded.                                                                 |
 | Enable diffstats on PR lists                           | on      | Per-row stats on pull request lists.                                                                                 |
-| Include diffstats in compact PR lists                  | off     | Also show the per-row stats in GitHub's compact list view, where they sit in front of GitHub's own columns.          |
-| Enable change sorting on PR lists                      | off     | Adds Most/Fewest code changes and total changes to the Sort menu.                                                    |
+| Include diffstats in compact PR lists                  | on      | Also show the per-row stats in GitHub's compact list view, where they sit in front of GitHub's own columns.          |
+| Enable change sorting on PR lists                      | on      | Adds Most/Fewest code changes and total changes to the Sort menu.                                                    |
 | Text size on PR lists: Normal / Small                  | Normal  | Text size of the per-row stats; each click switches to the other size. GitHub's compact list view always uses Small. |
+
+The three on/off list settings are stored as `listStatsDisabled`, `listStatsCompactDisabled` and
+`listSizeSortDisabled`: absent or falsy means on, any truthy value turns the feature off.
 
 The noise globs live in the script's storage under `noiseGlobs` (the manager's **Storage** tab)
 and are read once per page load. They are case-insensitive [picomatch](https://github.com/micromatch/picomatch)

@@ -1,5 +1,5 @@
 import { log } from '@userscripts/lib/log';
-import { isBoolean, readStored, writeStored } from '@userscripts/lib/storage';
+import { readStored, writeStored } from '@userscripts/lib/storage';
 import { GM } from 'vite-plugin-monkey/dist/client';
 
 /** How file diffs are collapsed: only noise, nothing, or everything. */
@@ -38,9 +38,10 @@ export interface MenuActions {
   readonly setListFontSize: (size: ListFontSize) => void;
 }
 
-const LIST_STATS_KEY = 'listStats';
-const COMPACT_STATS_KEY = 'listStatsCompact';
-const SIZE_SORT_KEY = 'listSizeSort';
+// These are on unless their stored value is truthy, so an empty store means "on".
+const LIST_STATS_OFF_KEY = 'listStatsDisabled';
+const COMPACT_STATS_OFF_KEY = 'listStatsCompactDisabled';
+const SIZE_SORT_OFF_KEY = 'listSizeSortDisabled';
 const FONT_SIZE_KEY = 'listFontSize';
 
 /** The list text sizes, in the order the menu command cycles through them. */
@@ -58,8 +59,8 @@ export const MODE_OPTIONS: readonly ModeOption[] = [
 export const settings: Settings = {
   mode: 'noise',
   listStats: true,
-  compactListStats: false,
-  sizeSort: false,
+  compactListStats: true,
+  sizeSort: true,
   listFontSize: 'normal',
 };
 
@@ -73,13 +74,22 @@ function isListFontSize(value: unknown): value is ListFontSize {
 }
 
 /**
+ * Accepts any stored value, so a "disabled" flag can be judged by truthiness.
+ * @param value - Any stored value.
+ * @returns `true` unless nothing is stored.
+ */
+function isPresent(value: unknown): value is NonNullable<unknown> {
+  return value != null;
+}
+
+/**
  * Load the persisted settings into {@link settings}.
  * @returns Resolves once loaded.
  */
 export async function loadSettings(): Promise<void> {
-  settings.listStats = (await readStored(LIST_STATS_KEY, isBoolean)) ?? true;
-  settings.compactListStats = (await readStored(COMPACT_STATS_KEY, isBoolean)) ?? false;
-  settings.sizeSort = (await readStored(SIZE_SORT_KEY, isBoolean)) ?? false;
+  settings.listStats = !(await readStored(LIST_STATS_OFF_KEY, isPresent));
+  settings.compactListStats = !(await readStored(COMPACT_STATS_OFF_KEY, isPresent));
+  settings.sizeSort = !(await readStored(SIZE_SORT_OFF_KEY, isPresent));
   settings.listFontSize = (await readStored(FONT_SIZE_KEY, isListFontSize)) ?? 'normal';
 }
 
@@ -89,7 +99,7 @@ export async function loadSettings(): Promise<void> {
  */
 export function saveListStats(enabled: boolean): void {
   settings.listStats = enabled;
-  void writeStored(LIST_STATS_KEY, enabled);
+  void writeStored(LIST_STATS_OFF_KEY, !enabled);
 }
 
 /**
@@ -98,7 +108,7 @@ export function saveListStats(enabled: boolean): void {
  */
 export function saveCompactListStats(enabled: boolean): void {
   settings.compactListStats = enabled;
-  void writeStored(COMPACT_STATS_KEY, enabled);
+  void writeStored(COMPACT_STATS_OFF_KEY, !enabled);
 }
 
 /**
@@ -107,7 +117,7 @@ export function saveCompactListStats(enabled: boolean): void {
  */
 export function saveSizeSort(enabled: boolean): void {
   settings.sizeSort = enabled;
-  void writeStored(SIZE_SORT_KEY, enabled);
+  void writeStored(SIZE_SORT_OFF_KEY, !enabled);
 }
 
 /**
