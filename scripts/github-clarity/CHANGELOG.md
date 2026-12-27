@@ -4,6 +4,8 @@ All notable changes to GitHub Clarity. Format: [Keep a Changelog](https://keepac
 
 ## [Unreleased]
 
+## [1.0.2] - 2026-12-27
+
 ### Added
 
 - "Clear cached PR stats" menu command, which empties the stat cache for the current site and
