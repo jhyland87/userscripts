@@ -4,6 +4,8 @@ All notable changes to GitHub Clarity. Format: [Keep a Changelog](https://keepac
 
 ## [Unreleased]
 
+## [1.0.0] - 2026-12-27
+
 ### Added
 
 - Initial release.
