@@ -352,3 +352,27 @@ export function waitForQuiet(
     }, hardTimeoutMs);
   });
 }
+
+/**
+ * Find the first text node under `root` whose trimmed text equals `text`.
+ *
+ * @param root - Where to search.
+ * @param text - The exact text to look for, ignoring surrounding whitespace.
+ * @returns The matching text node, or `undefined` when there is none.
+ * @example
+ * ```typescript
+ * // <li><span> Newest </span></li>
+ * findTextNode(item, 'Newest')?.nodeValue; // ' Newest '
+ * findTextNode(item, 'Oldest'); // undefined
+ * ```
+ * @category Utilities
+ * @group DOM
+ * @source
+ */
+export function findTextNode(root: Node, text: string): Text | undefined {
+  const walker = document.createTreeWalker(root, NodeFilter.SHOW_TEXT);
+  for (let node = walker.nextNode(); node; node = walker.nextNode()) {
+    if (node instanceof Text && node.data.trim() === text) return node;
+  }
+  return undefined;
+}

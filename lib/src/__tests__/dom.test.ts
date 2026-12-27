@@ -1,5 +1,6 @@
 import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest';
 import {
+  findTextNode,
   onElement,
   onLoad,
   removeClassWhenFound,
@@ -217,5 +218,30 @@ describe('waitForQuiet', () => {
     await pending;
     clearInterval(keepBusy);
     expect(warn).toHaveBeenCalledWith(expect.stringContaining('busy'));
+  });
+});
+
+describe('findTextNode', () => {
+  beforeEach(() => {
+    document.body.innerHTML = '<ul><li><b>icon</b><span>  Newest </span></li></ul>';
+  });
+
+  it('finds a nested text node, ignoring surrounding whitespace', () => {
+    const node = findTextNode(document.body, 'Newest');
+    expect(node?.data).toBe('  Newest ');
+    expect(node?.parentElement?.tagName).toBe('SPAN');
+  });
+
+  it('returns the first match', () => {
+    document.body.innerHTML = '<i>a</i><b>a</b>';
+    expect(findTextNode(document.body, 'a')?.parentElement?.tagName).toBe('I');
+  });
+
+  it.each(['Oldest', 'New', 'newest'])('returns undefined for %s', (text) => {
+    expect(findTextNode(document.body, text)).toBeUndefined();
+  });
+
+  it('returns undefined for an empty root', () => {
+    expect(findTextNode(document.createElement('div'), 'Newest')).toBeUndefined();
   });
 });

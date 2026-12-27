@@ -39,3 +39,30 @@ export function formatDuration(totalSeconds: number): string {
   if (hours > 0) return `${hours}:${String(minutes).padStart(2, '0')}:${seconds}`;
   return `${minutes}:${seconds}`;
 }
+
+/** The edges of a box, as in `DOMRect`. */
+export interface Box {
+  readonly left: number;
+  readonly right: number;
+  readonly top: number;
+  readonly bottom: number;
+}
+
+/**
+ * Whether two boxes overlap. Boxes that only share an edge do not.
+ * @category Utilities
+ * @group Math
+ * @param a - First box, e.g. from `getBoundingClientRect()`.
+ * @param b - Second box.
+ * @returns `true` when the boxes share any area.
+ * @example
+ * ```typescript
+ * const a = { left: 0, right: 10, top: 0, bottom: 10 };
+ * rectsOverlap(a, { left: 5, right: 15, top: 5, bottom: 15 }); // true
+ * rectsOverlap(a, { left: 10, right: 20, top: 0, bottom: 10 }); // false
+ * ```
+ * @source
+ */
+export function rectsOverlap(a: Box, b: Box): boolean {
+  return a.left < b.right && b.left < a.right && a.top < b.bottom && b.top < a.bottom;
+}
