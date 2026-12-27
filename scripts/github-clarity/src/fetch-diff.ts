@@ -25,12 +25,20 @@ function gmFetchText(url: string): Promise<string> {
   });
 }
 
+const PULL_PATH = /\/pull\/\d+$/;
+
+// Set once the page's own fetch of a pull request diff has been blocked, so
+// later pull request diffs on this page go straight to the manager.
+let pullFetchBlocked = false;
+
 /**
  * Fetch the unified diff of a pull request, commit or compare range.
  *
- * GitHub Enterprise Server serves `.diff` itself. On github.com a pull request's
- * `.diff` redirects to another host that page scripts may not read, so a failed
- * same-origin fetch is retried through `GM.xmlHttpRequest`.
+ * GitHub Enterprise Server serves every `.diff` itself. github.com redirects a
+ * pull request's `.diff` to another host, which its Content-Security-Policy
+ * stops page scripts from reaching, so that request is retried through
+ * `GM.xmlHttpRequest`. After the first such block, pull request diffs skip the
+ * page fetch; commit and compare diffs are not redirected and always use it.
  * @param path - Page path without the `.diff` suffix, e.g. `/owner/repo/pull/12`.
  * @returns The diff text.
  * @throws Error when the diff cannot be loaded.
@@ -41,11 +49,15 @@ function gmFetchText(url: string): Promise<string> {
  */
 export async function fetchDiff(path: string): Promise<string> {
   const url = `${path}.diff`;
+  const isPull = PULL_PATH.test(path);
   let response: Response | undefined;
-  try {
-    response = await fetch(url, { credentials: 'same-origin' });
-  } catch {
-    // A cross-origin redirect was blocked; only the manager can follow it.
+  if (!(isPull && pullFetchBlocked)) {
+    try {
+      response = await fetch(url, { credentials: 'same-origin' });
+    } catch {
+      // The redirect was blocked; only the manager can follow it.
+      pullFetchBlocked ||= isPull;
+    }
   }
   if (!response) return gmFetchText(new URL(url, location.origin).href);
   if (!response.ok) throw new Error(`HTTP ${response.status}`);

@@ -218,8 +218,13 @@ describe('ensureCodeStat', () => {
     const slow = new Promise<Response>((resolve) => {
       release = resolve;
     });
+    // The JSON changes route is unavailable here, so only `.diff` requests are queued.
     const fetchMock = vi.fn().mockReturnValueOnce(slow);
-    vi.stubGlobal('fetch', fetchMock);
+    vi.stubGlobal('fetch', (url: string) =>
+      url.endsWith('/changes')
+        ? Promise.resolve(new Response('', { status: 404 }))
+        : fetchMock(url),
+    );
     const { ensureCodeStat } = await load();
     const first = ensureCodeStat();
 

@@ -23,10 +23,16 @@ export function setPath(path: string): void {
   happyDOM.setURL(`https://github.com${path}`);
 }
 
-/** Replace `fetch` with a mock that answers each request with `respond(url)`. */
+/**
+ * Replace `fetch` with a mock that answers each `.diff` request with `respond(url)`.
+ * GitHub's JSON changes route answers 404 (as on a classic host) and is not
+ * recorded, so call counts are about diffs only; see pull-totals.test.ts for the route.
+ */
 export function stubFetch(respond: (url: string) => Response = () => new Response(DIFF)) {
   const mock = vi.fn(async (url: string, _init?: RequestInit) => respond(url));
-  vi.stubGlobal('fetch', mock);
+  vi.stubGlobal('fetch', async (url: string, init?: RequestInit) =>
+    url.endsWith('/changes') ? new Response('', { status: 404 }) : mock(url, init),
+  );
   return mock;
 }
 

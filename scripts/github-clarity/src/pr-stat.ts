@@ -1,9 +1,9 @@
 import { el } from '@userscripts/lib/element';
 import { rectsOverlap } from '@userscripts/lib/math';
-import { countDiff, type DiffTotals } from './diff';
+import type { DiffTotals } from './diff';
 import { embeddedHeadSha, isSha } from './embedded';
-import { fetchDiff } from './fetch-diff';
-import { isNoise, patternsSignature } from './noise';
+import { patternsSignature } from './noise';
+import { fetchPullTotals } from './pull-totals';
 import { diffSpans, errorMessage, statTitle } from './render';
 import { prBase } from './routes';
 import { readStat, writeStat } from './stat-cache';
@@ -183,7 +183,7 @@ export async function ensureCodeStat(): Promise<void> {
 
   setStat(stat, [document.createTextNode('…')], 'Counting non-noise lines…');
   try {
-    const { totals } = countDiff(await fetchDiff(base), isNoise);
+    const totals = await fetchPullTotals(base);
     writeStat(base, { key, patterns, totals, ...(sha && { sha }) });
     if (statKey === myKey) renderStat(stat, totals);
   } catch (err) {

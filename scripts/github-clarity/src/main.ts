@@ -19,6 +19,7 @@ import {
   saveSizeSort,
   settings,
 } from './settings';
+import { clearStats } from './stat-cache';
 
 configureLog({ scopes: ['GitHub Clarity'] });
 
@@ -45,6 +46,12 @@ const actions: MenuActions = {
     ensureSortMenu();
     void applyListSort();
     void renderMenu(actions);
+  },
+  clearStatCache: (): void => {
+    clearStats();
+    // Drop the rendered list stats so the rows on screen are counted again.
+    removeListStats();
+    ensureListStats();
   },
   setListFontSize: (size: ListFontSize): void => {
     saveListFontSize(size);

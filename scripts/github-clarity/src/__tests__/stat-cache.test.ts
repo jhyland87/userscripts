@@ -1,5 +1,5 @@
 import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest';
-import { readStat, type StatEntry, writeStat } from '../stat-cache';
+import { clearStats, readStat, type StatEntry, writeStat } from '../stat-cache';
 
 const CACHE_KEY = 'noise-free-diffstat-cache';
 const store = new Map<string, string>();
@@ -45,5 +45,26 @@ describe('stat cache', () => {
   ])('ignores a stored entry with %s', (_name, value) => {
     store.set(CACHE_KEY, JSON.stringify({ id: value }));
     expect(readStat('id')).toBeUndefined();
+  });
+});
+
+describe('clearStats', () => {
+  it('forgets every cached entry and leaves other storage alone', () => {
+    store.set('unrelated', 'keep');
+    writeStat('/o/r/pull/1', entry);
+    writeStat('/o/r/pull/2', entry);
+    clearStats();
+    expect(readStat('/o/r/pull/1')).toBeUndefined();
+    expect(readStat('/o/r/pull/2')).toBeUndefined();
+    expect(store.get('unrelated')).toBe('keep');
+  });
+
+  it('does not throw when storage is blocked', () => {
+    vi.stubGlobal('localStorage', {
+      removeItem: (): void => {
+        throw new Error('blocked');
+      },
+    });
+    expect(() => clearStats()).not.toThrow();
   });
 });

@@ -1,4 +1,5 @@
 import { log } from '@userscripts/lib/log';
+import { clamp } from '@userscripts/lib/math';
 import { readStored, writeStored } from '@userscripts/lib/storage';
 import { GM } from 'vite-plugin-monkey/dist/client';
 
@@ -27,6 +28,8 @@ export interface Settings {
   sizeSort: boolean;
   /** Text size of the list stats (persisted). */
   listFontSize: ListFontSize;
+  /** How many pull requests' stats load at once on a list (storage only). */
+  listConcurrency: number;
 }
 
 /** What the menu commands call when chosen. */
@@ -36,6 +39,7 @@ export interface MenuActions {
   readonly setCompactListStats: (enabled: boolean) => void;
   readonly setSizeSort: (enabled: boolean) => void;
   readonly setListFontSize: (size: ListFontSize) => void;
+  readonly clearStatCache: () => void;
 }
 
 // These are on unless their stored value is truthy, so an empty store means "on".
@@ -43,6 +47,11 @@ const LIST_STATS_OFF_KEY = 'listStatsDisabled';
 const COMPACT_STATS_OFF_KEY = 'listStatsCompactDisabled';
 const SIZE_SORT_OFF_KEY = 'listSizeSortDisabled';
 const FONT_SIZE_KEY = 'listFontSize';
+const CONCURRENCY_KEY = 'listConcurrency';
+
+/** Default and upper limit for {@link Settings.listConcurrency}. */
+export const DEFAULT_LIST_CONCURRENCY = 10;
+export const MAX_LIST_CONCURRENCY = 25;
 
 /** The list text sizes, in the order the menu command cycles through them. */
 export const LIST_FONT_SIZES: ReadonlyArray<readonly [size: ListFontSize, label: string]> = [
@@ -62,6 +71,7 @@ export const settings: Settings = {
   compactListStats: true,
   sizeSort: true,
   listFontSize: 'normal',
+  listConcurrency: DEFAULT_LIST_CONCURRENCY,
 };
 
 /**
@@ -83,6 +93,15 @@ function isPresent(value: unknown): value is NonNullable<unknown> {
 }
 
 /**
+ * Type guard for a stored number.
+ * @param value - Any stored value.
+ * @returns `true` for a finite number.
+ */
+function isFiniteNumber(value: unknown): value is number {
+  return typeof value === 'number' && Number.isFinite(value);
+}
+
+/**
  * Load the persisted settings into {@link settings}.
  * @returns Resolves once loaded.
  */
@@ -91,6 +110,9 @@ export async function loadSettings(): Promise<void> {
   settings.compactListStats = !(await readStored(COMPACT_STATS_OFF_KEY, isPresent));
   settings.sizeSort = !(await readStored(SIZE_SORT_OFF_KEY, isPresent));
   settings.listFontSize = (await readStored(FONT_SIZE_KEY, isListFontSize)) ?? 'normal';
+  const concurrency =
+    (await readStored(CONCURRENCY_KEY, isFiniteNumber)) ?? DEFAULT_LIST_CONCURRENCY;
+  settings.listConcurrency = clamp(Math.trunc(concurrency), 1, MAX_LIST_CONCURRENCY);
 }
 
 /**
@@ -203,6 +225,13 @@ export async function renderMenu(actions: MenuActions): Promise<void> {
         actions.setListFontSize(nextListFontSize(settings.listFontSize));
       },
       { id: 'list-font-size' },
+    );
+    await GM.registerMenuCommand(
+      '\u2003 Clear cached PR stats',
+      () => {
+        actions.clearStatCache();
+      },
+      { id: 'clear-stat-cache' },
     );
   } catch (err) {
     log.warn('failed to update the menu commands', err);

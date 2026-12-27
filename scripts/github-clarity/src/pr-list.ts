@@ -1,9 +1,9 @@
 import { el } from '@userscripts/lib/element';
 import PQueue from 'p-queue';
-import { countDiff, diffSquares, type DiffCount, type DiffTotals, isDiffTotals } from './diff';
+import { diffSquares, type DiffCount, type DiffTotals, isDiffTotals } from './diff';
 import { embeddedListSha, isSha } from './embedded';
-import { fetchDiff } from './fetch-diff';
-import { isNoise, patternsSignature } from './noise';
+import { patternsSignature } from './noise';
+import { fetchPullTotals } from './pull-totals';
 import { diffSpans, errorMessage, statTitle } from './render';
 import { isPullList, pullLinkBase } from './routes';
 import { settings } from './settings';
@@ -102,8 +102,9 @@ export const LIST_CSS = `
   }
 `;
 
-// Shared by the row stats and the size sort, a few diffs at a time.
-const queue = new PQueue({ concurrency: 3 });
+// Shared by the row stats and the size sort. Created on first use, once the
+// settings (and with them the concurrency) have been loaded.
+let queue: PQueue | undefined;
 /** Each row's totals, so its diff is fetched once per page. */
 const totalsByRow = new WeakMap<HTMLElement, Promise<DiffTotals>>();
 let observer: IntersectionObserver | undefined;
@@ -168,7 +169,8 @@ async function fetchTotals(base: string, sha: string): Promise<DiffTotals> {
   const patterns = patternsSignature();
   const cached = readStat(base);
   if (sha && cached?.patterns === patterns && cached.sha === sha) return cached.totals;
-  const totals = await queue.add(async () => countDiff(await fetchDiff(base), isNoise).totals);
+  queue ??= new PQueue({ concurrency: settings.listConcurrency });
+  const totals = await queue.add(() => fetchPullTotals(base));
   if (!isDiffTotals(totals)) throw new Error('diff fetch was cancelled');
   if (sha) writeStat(base, { sha, patterns, totals });
   return totals;
@@ -363,6 +365,7 @@ export function ensureListStats(): void {
  */
 function clearRow(row: HTMLElement): void {
   observer?.unobserve(row);
+  totalsByRow.delete(row);
   delete row.dataset.noiseStat;
   const wrap = row.querySelector(`.${WRAP_CLASS}`);
   if (!wrap) {

@@ -21,6 +21,7 @@ const actions = (): MenuActions => ({
   setCompactListStats: vi.fn(),
   setSizeSort: vi.fn(),
   setListFontSize: vi.fn(),
+  clearStatCache: vi.fn(),
 });
 
 const captions = (): string[] => [...gmMenu.values()].map((command) => command.caption);
@@ -33,6 +34,7 @@ beforeEach(() => {
     compactListStats: false,
     sizeSort: false,
     listFontSize: 'normal',
+    listConcurrency: 10,
   });
 });
 
@@ -119,6 +121,25 @@ describe('compact list stats', () => {
   });
 });
 
+describe('list concurrency', () => {
+  it.each<[unknown, number]>([
+    [undefined, 10],
+    [4, 4],
+    [1, 1],
+    [0, 1],
+    [-3, 1],
+    [25, 25],
+    [400, 25],
+    [6.9, 6],
+    ['8', 10],
+    [Number.NaN, 10],
+  ])('stored %j loads as %i', async (stored, expected) => {
+    if (stored !== undefined) gmStore.set('listConcurrency', stored);
+    await loadSettings();
+    expect(settings.listConcurrency).toBe(expected);
+  });
+});
+
 describe('saving', () => {
   it('updates and persists each flag', () => {
     saveListStats(false);
@@ -130,7 +151,7 @@ describe('saving', () => {
 });
 
 describe('renderMenu', () => {
-  it('registers seven commands with checks on what is on', async () => {
+  it('registers eight commands with checks on what is on', async () => {
     await renderMenu(actions());
     expect(captions()).toEqual([
       '✓ Collapse noise (⌥⇧N)',
@@ -140,6 +161,7 @@ describe('renderMenu', () => {
       '\u2003 Include diffstats in compact PR lists',
       '\u2003 Enable change sorting on PR lists',
       '\u2003 Text size on PR lists: Normal (click to change)',
+      '\u2003 Clear cached PR stats',
     ]);
   });
 
@@ -147,7 +169,7 @@ describe('renderMenu', () => {
     await renderMenu(actions());
     settings.mode = 'collapse';
     await renderMenu(actions());
-    expect(gmMenu.size).toBe(7);
+    expect(gmMenu.size).toBe(8);
     expect(gmMenu.get('mode-collapse')?.caption).toBe('✓ Collapse all files (⌥⇧C)');
     expect(gmMenu.get('mode-noise')?.caption).toBe('\u2003 Collapse noise (⌥⇧N)');
   });
@@ -162,6 +184,8 @@ describe('renderMenu', () => {
     expect(menu.setListStats).toHaveBeenCalledExactlyOnceWith(false);
     expect(menu.setSizeSort).toHaveBeenCalledExactlyOnceWith(true);
     expect(menu.setListFontSize).toHaveBeenCalledExactlyOnceWith('small');
+    gmMenu.get('clear-stat-cache')?.onClick();
+    expect(menu.clearStatCache).toHaveBeenCalledOnce();
   });
 
   it('warns instead of throwing when registration fails', async () => {

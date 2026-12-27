@@ -52,3 +52,18 @@ export function readStat(id: string): StatEntry | undefined {
 export function writeStat(id: string, entry: StatEntry): void {
   writeCache(CACHE_KEY, id, entry, isStatEntry, CACHE_MAX);
 }
+
+/**
+ * Forget every cached stat for this site, so they are counted again.
+ * @example
+ * ```typescript
+ * clearStats(); // readStat('/owner/repo/pull/12') is now undefined
+ * ```
+ */
+export function clearStats(): void {
+  try {
+    localStorage.removeItem(CACHE_KEY);
+  } catch {
+    // Blocked storage holds no cache to clear.
+  }
+}
